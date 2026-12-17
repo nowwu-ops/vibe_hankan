@@ -1,0 +1,124 @@
+/* 한칸살림 header: 가볍다 / 깔끔하다 / 알뜰하다 */
+.header {
+  background: #fff;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.header button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.header ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* 위 작은 줄: 유틸 메뉴 (오른쪽 끝, 작은 글씨) */
+.header__util {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 20px 0;
+}
+
+.header__util-list {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.header__util-btn {
+  font-size: 12px;
+  color: #888;
+}
+
+.header__util-btn:hover {
+  color: #222;
+}
+
+/* 메인 줄: 로고 / 카테고리 / 아이콘 */
+.header__main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 20px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.header .header__logo {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #222;
+  white-space: nowrap;
+}
+
+.header__nav-list {
+  display: flex;
+  gap: 22px;
+}
+
+.header__nav-btn {
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.header__nav-btn:hover {
+  color: #2a9d6f;
+}
+
+.header__icons {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header__icon-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  color: #222;
+}
+
+.header__badge {
+  position: absolute;
+  top: -6px;
+  right: -9px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #2a9d6f;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+}
+
+/* 휴대폰 화면: 카테고리 메뉴를 아래 줄로 내리고 옆으로 밀어서 보기 */
+@media (max-width: 860px) {
+  .header__main {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .header__nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .header__nav-list {
+    gap: 18px;
+    padding-bottom: 4px;
+  }
+}
