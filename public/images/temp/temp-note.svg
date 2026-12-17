@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <!-- 임시 상품 그림 (나중에 진짜 사진으로 교체) -->
+  <rect width="400" height="400" fill="#efedfa"/>
+  <g transform="rotate(-35 200 165)"><rect x="185" y="95" width="30" height="110" rx="4" fill="none" stroke="#7a6cc4" stroke-width="10"/><path d="M185 205 L200 235 L215 205" fill="none" stroke="#7a6cc4" stroke-width="10" stroke-linejoin="round"/></g>
+  <text x="200" y="320" font-family="'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="26" font-weight="700" fill="#444" text-anchor="middle">스프링 노트</text>
+</svg>

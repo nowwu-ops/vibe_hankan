@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <!-- 임시 상품 그림 (나중에 진짜 사진으로 교체) -->
+  <rect width="400" height="400" fill="#e8f4fa"/>
+  <path d="M200 100 C 170 145 150 170 150 192 a50 50 0 0 0 100 0 C 250 170 230 145 200 100 z" fill="none" stroke="#3a8fb7" stroke-width="10" stroke-linejoin="round"/>
+  <text x="200" y="320" font-family="'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="26" font-weight="700" fill="#444" text-anchor="middle">칫솔꽂이</text>
+</svg>

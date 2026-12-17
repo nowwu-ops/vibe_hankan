@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" width="1600" height="600" preserveAspectRatio="xMidYMid slice">
+  <!-- 임시 배경 그림: 가볍다 / 깔끔하다 / 알뜰하다 (글자 없음, 나중에 진짜 사진으로 교체) -->
+  <rect width="1600" height="600" fill="#f3faf6"/>
+
+  <!-- 부드러운 색 면 -->
+  <circle cx="1280" cy="120" r="260" fill="#dff1e8"/>
+  <circle cx="1480" cy="520" r="200" fill="#e8f4fa"/>
+  <ellipse cx="160" cy="640" rx="360" ry="160" fill="#e6f4ee"/>
+  <circle cx="900" cy="-40" r="140" fill="#fdf1e4"/>
+
+  <!-- 선반 -->
+  <rect x="980" y="430" width="520" height="14" rx="7" fill="#c9e3d7"/>
+
+  <!-- 선반 위 단순한 도형 (수납함 / 컵 / 화분 / 노트 느낌) -->
+  <rect x="1020" y="330" width="130" height="100" rx="16" fill="#7cc6a6"/>
+  <rect x="1170" y="360" width="80" height="70" rx="14" fill="#9fd3e8"/>
+  <path d="M1280 430 l10 -70 h70 l10 70 z" fill="#f2c7a0"/>
+  <circle cx="1325" cy="330" r="30" fill="#2a9d6f" opacity="0.75"/>
+  <rect x="1400" y="370" width="70" height="60" rx="10" fill="#ffffff"/>
+
+  <!-- 작은 점 장식 -->
+  <circle cx="820" cy="160" r="10" fill="#7cc6a6" opacity="0.6"/>
+  <circle cx="760" cy="470" r="14" fill="#f2c7a0" opacity="0.7"/>
+  <circle cx="1100" cy="200" r="8" fill="#9fd3e8"/>
+  <rect x="880" y="320" width="24" height="24" rx="6" fill="#dff1e8" transform="rotate(20 892 332)"/>
+</svg>

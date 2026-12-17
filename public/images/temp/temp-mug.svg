@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <!-- 임시 상품 그림 (나중에 진짜 사진으로 교체) -->
+  <rect width="400" height="400" fill="#fdf1e4"/>
+  <rect x="145" y="110" width="90" height="105" rx="14" fill="none" stroke="#d9822b" stroke-width="10"/><path d="M235 135 h14 a20 20 0 0 1 0 40 h-14" fill="none" stroke="#d9822b" stroke-width="10"/>
+  <text x="200" y="320" font-family="'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif" font-size="26" font-weight="700" fill="#444" text-anchor="middle">머그컵</text>
+</svg>
