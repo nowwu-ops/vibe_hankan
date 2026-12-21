@@ -37,11 +37,7 @@
   background: var(--color-secondary);
   border: 1px solid var(--color-secondary);
   border-radius: 12px;
-  cursor: pointer;
-}
-
-.category__btn:hover {
-  border-color: var(--color-accent);
+  cursor: default; /* 상품 목록 화면과 연결하면 pointer 로 바꾼다 */
 }
 
 .category__name {

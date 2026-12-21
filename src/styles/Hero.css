@@ -55,7 +55,7 @@
 @media (max-width: 760px) {
   .hero__inner {
     min-height: 300px;
-    padding: 40px 20px;
+    padding: var(--space-2xl) var(--space-lg); /* 다른 섹션과 같은 48px */
   }
 
   .hero__title {
@@ -65,5 +65,23 @@
   .hero__desc {
     font-size: 15px;
     margin-bottom: 20px;
+  }
+}
+
+/* 휴대폰 화면: 배경 그림 위 글자가 잘 읽히도록 배경색 막을 반투명하게 덮는다 */
+@media (max-width: 760px) {
+  .hero {
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--color-bg) 75%, transparent);
+  }
+
+  .hero__inner {
+    position: relative;
   }
 }

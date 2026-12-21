@@ -31,5 +31,6 @@
   --space-md: 16px;
   --space-lg: 20px;
   --space-xl: 24px;
+  --space-gnb: 32px; /* header 카테고리 메뉴 항목 사이 */
   --space-2xl: 48px;
 }
