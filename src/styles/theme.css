@@ -1,0 +1,35 @@
+/* 시안: 한 칸 잡화점 — 색과 글꼴은 이 파일에서만 바꾼다 */
+:root {
+  /* 색 */
+  --color-primary: #343434;   /* 주 색: 버튼 */
+  --color-secondary: #E8E5DE; /* 보조 색: 선, hero 배경 */
+  --color-bg: #FAFAF8;        /* 배경 */
+  --color-text: #242424;      /* 글자 */
+  --color-accent: #B82B64;    /* 강조: 가격, 배지, 마우스 올림 */
+
+  /* 시안에는 없지만 원래 쓰던 보조 글자색과 버튼 글자색 */
+  --color-text-sub: #555;     /* 설명 글 */
+  --color-text-light: #888;   /* 작은 유틸 메뉴 */
+  --color-on-primary: #fff;   /* 진한 버튼 위 글자 */
+
+  /* 글꼴 */
+  --font-body: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-title: var(--font-body); /* 제목 글꼴을 정하면 여기만 바꾼다 */
+
+  /* 글자 크기와 굵기 */
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-lg: 18px;
+  --font-size-xl: 24px;
+  --font-weight-bold: 700;
+  --font-weight-heavy: 800;
+
+  /* 간격 (margin, padding, gap) */
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 20px;
+  --space-xl: 24px;
+  --space-2xl: 48px;
+}

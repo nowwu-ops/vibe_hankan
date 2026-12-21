@@ -4,7 +4,7 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-  color: #222;
-  background: #fff;
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-bg);
 }

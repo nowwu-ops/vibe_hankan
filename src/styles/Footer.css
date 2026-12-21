@@ -1,0 +1,83 @@
+/* 한칸살림 footer: 가볍다 / 깔끔하다 / 알뜰하다
+   색, 글꼴, 간격은 theme.css 의 변수만 쓴다. */
+.footer {
+  padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+  font-family: var(--font-body);
+  color: var(--color-secondary);
+  background: var(--color-primary);
+}
+
+/* 넓은 화면: 3단 가로로 */
+.footer__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-xl);
+}
+
+.footer__col p {
+  margin: 0 0 var(--space-xxs);
+}
+
+.footer__logo {
+  font-family: var(--font-title);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-heavy);
+  color: var(--color-on-primary);
+}
+
+.footer__heading {
+  margin: 0 0 var(--space-xs);
+  font-family: var(--font-title);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-on-primary);
+}
+
+.footer__phone {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-on-primary);
+}
+
+.footer__text {
+  font-size: var(--font-size-sm);
+}
+
+.footer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+}
+
+/* 맨 아래 줄: 오른쪽에 작은 '관리자' 링크 */
+.footer__bottom {
+  max-width: 1200px;
+  margin: var(--space-xl) auto 0;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-text-sub);
+  text-align: right;
+}
+
+.footer__admin {
+  font-size: var(--font-size-xs);
+  color: var(--color-secondary);
+  text-decoration: none;
+}
+
+.footer__admin:hover {
+  color: var(--color-on-primary);
+  text-decoration: underline;
+}
+
+/* 좁은 화면: 3단을 세로로 */
+@media (max-width: 760px) {
+  .footer__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+}

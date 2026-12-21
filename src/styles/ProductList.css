@@ -9,8 +9,9 @@
   margin: 0 0 24px;
   font-size: 24px;
   font-weight: 800;
+  font-family: var(--font-title);
   letter-spacing: -0.5px;
-  color: #222;
+  color: var(--color-text);
 }
 
 /* 넓은 화면 3열 */
@@ -21,8 +22,8 @@
 }
 
 .product-card {
-  background: #fff;
-  border: 1px solid #eee;
+  background: var(--color-bg);
+  border: 1px solid var(--color-secondary);
   border-radius: 12px;
   overflow: hidden;
 }
@@ -38,14 +39,14 @@
   margin: 14px 16px 4px;
   font-size: 16px;
   font-weight: 600;
-  color: #222;
+  color: var(--color-text);
 }
 
 .product-card__price {
   margin: 0 16px 16px;
   font-size: 17px;
   font-weight: 800;
-  color: #2a9d6f;
+  color: var(--color-accent);
 }
 
 /* 중간 화면 2열 */

@@ -1,0 +1,75 @@
+/* 한칸살림 카테고리 바로가기: 가볍다 / 깔끔하다 / 알뜰하다 */
+.category {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 20px 0;
+}
+
+.category__title {
+  margin: 0 0 24px;
+  font-family: var(--font-title);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--color-text);
+}
+
+/* 넓은 화면 4칸 한 줄 */
+.category__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.category__btn {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 24px 20px;
+  font: inherit;
+  text-align: left;
+  color: var(--color-text);
+  background: var(--color-secondary);
+  border: 1px solid var(--color-secondary);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.category__btn:hover {
+  border-color: var(--color-accent);
+}
+
+.category__name {
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.category__desc {
+  font-size: 14px;
+  color: var(--color-text-sub);
+}
+
+.category__count {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+/* 휴대폰 화면: 2칸씩 두 줄 */
+@media (max-width: 760px) {
+  .category__list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .category__btn {
+    padding: 18px 16px;
+  }
+}
