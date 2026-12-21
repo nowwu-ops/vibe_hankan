@@ -14,7 +14,7 @@
 
   /* 글꼴 */
   --font-body: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-  --font-title: var(--font-body); /* 제목 글꼴을 정하면 여기만 바꾼다 */
+  --font-title: 'IBM Plex Sans KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
 
   /* 글자 크기와 굵기 */
   --font-size-xs: 12px;

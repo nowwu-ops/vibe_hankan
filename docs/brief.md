@@ -31,4 +31,5 @@
 | 배경 | #FAFAF8 |
 | 글자 | #242424 |
 | 강조 | #B82B64 |
+| 제목 글꼴 | IBM Plex Sans KR |
 | 본문 글꼴 | Noto Sans KR |
