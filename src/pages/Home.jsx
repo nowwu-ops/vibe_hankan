@@ -16,7 +16,6 @@ function Home() {
         <ProductList id="product-list" title="베스트" items={products} />
         <ProductList id="new-products" title="신상품" items={newProducts} />
         <Guide />
-        <p>한칸살림 준비 중</p>
       </main>
     </>
   )
