@@ -1,5 +1,7 @@
 import categories from '../data/categories.js'
+//import { categories } from '../data/categories.js'
 import products from '../data/products.js'
+//import { products } from '../data/products.js'
 import '../styles/CategoryShortcut.css'
 
 // 메인 두 번째 섹션: 카테고리 바로가기 (수납 / 주방 / 욕실 / 문구)

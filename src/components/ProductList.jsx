@@ -1,18 +1,20 @@
-import products from '../data/products.js'
 import ProductCard from './ProductCard.jsx'
-import '../styles/ProductList.css'
+import '../styles/product-list.css'
 
-// 상품 card grid 영역.
-// id="product-list" 는 hero banner 의 '상품 보러 가기' 버튼이 이동하는 위치다.
-function ProductList() {
+// 베스트, 신상품처럼 제목과 상품만 다른 섹션에 같이 쓴다.
+function ProductList({ id, title, items }) {
+  const titleId = `${id}-title`
+
   return (
-    <section id="product-list" className="product-list">
-      <h2 className="product-list__title">상품 목록</h2>
-      <div className="product-list__grid">
-        {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
+    <section id={id} className="products" aria-labelledby={titleId}>
+      <h2 id={titleId} className="products-title">
+        {title}
+      </h2>
+      <ul className="products-grid">
+        {items.map((product) => (
+          <ProductCard key={product.id} {...product} />
         ))}
-      </div>
+      </ul>
     </section>
   )
 }

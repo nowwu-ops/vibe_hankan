@@ -1,17 +1,25 @@
-import guideSteps from '../data/guideSteps.js'
-import '../styles/Guide.css'
+import '../styles/guide.css'
 
-// 메인 섹션: 이용 안내 (골라 담기 -> 결제하기 -> 받아 보기)
+const steps = [
+  { title: '골라 담기', desc: '퇴근길에 휴대폰으로, 떨어진 것만 쏙 담아요.' },
+  { title: '결제하기', desc: '담은 금액 한 번 보고 가볍게 결제해요.' },
+  { title: '받아 보기', desc: '받은 살림으로 내 방 빈칸을 알뜰하게 채워요.' },
+]
+
 function Guide() {
   return (
-    <section className="guide">
-      <h2 className="guide__title">이용 안내</h2>
-      <ol className="guide__list">
-        {guideSteps.map((step) => (
-          <li key={step.id} className="guide__step">
-            <span className="guide__num">STEP {step.id}</span>
-            <h3 className="guide__step-title">{step.title}</h3>
-            <p className="guide__desc">{step.desc}</p>
+    <section className="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title" className="guide-title">
+        이용 안내
+      </h2>
+      <ol className="guide-list">
+        {steps.map((step, index) => (
+          <li key={step.title} className="guide-step">
+            <span className="guide-number" aria-hidden="true">
+              {index + 1}
+            </span>
+            <h3 className="guide-step-title">{step.title}</h3>
+            <p className="guide-step-desc">{step.desc}</p>
           </li>
         ))}
       </ol>

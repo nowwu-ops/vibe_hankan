@@ -1,36 +1,65 @@
-/* 시안: 한 칸 잡화점 — 색과 글꼴은 이 파일에서만 바꾼다 */
+/* 사이트 전체에서 쓰는 색과 글꼴. 값은 여기에서만 바꾼다. (시안: 산뜻한 자취 마켓) */
 :root {
-  /* 색 */
-  --color-primary: #343434;   /* 주 색: 버튼 */
-  --color-secondary: #E8E5DE; /* 보조 색: 선, hero 배경 */
-  --color-bg: #FAFAF8;        /* 배경 */
-  --color-text: #242424;      /* 글자 */
-  --color-accent: #B82B64;    /* 강조: 가격, 배지, 마우스 올림 */
+  /* 시안 색 */
+  --color-primary: #27866f; /* 주 색 */
+  --color-secondary: #c9e9dd; /* 보조 색 */
+  --color-background: #f5faf7; /* 배경 */
+  --color-text: #19352e; /* 글자 */
+  --color-accent: #c34c32; /* 강조 */
 
-  /* 시안에는 없지만 원래 쓰던 보조 글자색과 버튼 글자색 */
-  --color-text-sub: #555;     /* 설명 글 */
-  --color-text-light: #888;   /* 작은 유틸 메뉴 */
-  --color-on-primary: #fff;   /* 진한 버튼 위 글자 */
+  /* 시안에 없어 따로 둔 색 */
+  --color-primary-dark: #1f6b59; /* 버튼에 마우스를 올렸을 때 */
+  --color-secondary-dark: #b4dfd0; /* 카테고리 원에 마우스를 올렸을 때 */
+  --color-surface: #fff; /* header, 상품 카드 바탕 */
+  --color-text-sub: #555;
+  --color-text-muted: #777;
+  --color-border: #e8e8e8;
+  --color-on-primary: #fff; /* 주 색 위의 글자 */
+
+  /* 그림자와 어두운 가림막 */
+  --shadow-header: 0 4px 12px rgb(25 53 46 / 8%);
+  --color-overlay: rgb(25 53 46 / 45%);
+  --color-hero-control: rgb(255 255 255 / 70%); /* hero 이전/다음 버튼 바탕 */
 
   /* 글꼴 */
-  --font-body: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-  --font-title: 'IBM Plex Sans KR', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-title: 'Gowun Dodum', sans-serif;
+  --font-body: 'Noto Sans KR', sans-serif;
 
-  /* 글자 크기와 굵기 */
-  --font-size-xs: 12px;
-  --font-size-sm: 14px;
-  --font-size-lg: 18px;
-  --font-size-xl: 24px;
+  /* 글자 크기 */
+  --font-size-section: 22px;
+  --font-size-section-small: 18px;
+  --font-size-item: 16px;
+  --font-size-desc: 14px;
+  --font-size-small: 12px;
+  --font-size-tiny: 11px;
+  --font-size-menu: 15px;
+  --font-size-lead: 17px;
+  --font-size-logo-small: 19px;
+  --font-size-hero: 44px;
+  --font-size-hero-small: 32px;
+
+  /* 글자 굵기 */
+  --font-weight-medium: 600;
   --font-weight-bold: 700;
   --font-weight-heavy: 800;
 
-  /* 간격 (margin, padding, gap) */
-  --space-xxs: 4px;
+  /* 간격과 크기 */
   --space-xs: 8px;
-  --space-sm: 12px;
-  --space-md: 16px;
-  --space-lg: 20px;
-  --space-xl: 24px;
-  --space-gnb: 32px; /* header 카테고리 메뉴 항목 사이 */
-  --space-2xl: 48px;
+  --space-s: 12px;
+  --space-m: 16px;
+  --space-l: 20px;
+  --space-xl: 28px;
+  --space-xxl: 40px;
+  --space-2: 2px;
+  --space-6: 6px;
+  --space-10: 10px;
+  --space-14: 14px;
+  --space-18: 18px;
+  --space-24: 24px;
+  --space-26: 26px;
+  --space-32: 32px;
+  --hero-art-space: 170px; /* 좁은 화면에서 hero 그림이 보일 자리 */
+  --radius-card: 12px;
+  --content-width: 1080px;
+  --header-util-height: 28px;
 }
