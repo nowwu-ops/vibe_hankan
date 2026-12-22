@@ -1,0 +1,199 @@
+/* 상품 상세 modal: 가볍다 / 깔끔하다 / 알뜰하다. 색과 글꼴은 theme.css 변수만 쓴다. */
+
+/* modal 이 열려 있는 동안 뒤쪽 화면 스크롤 막기 (ProductModal 이 body 에 붙인다) */
+body.modal-open {
+  overflow: hidden;
+}
+
+.product-modal {
+  width: min(760px, calc(100% - var(--space-xxl)));
+  max-height: calc(100dvh - var(--space-xxl));
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  overflow: auto; /* 내용이 길면 modal 안에서만 스크롤 */
+  overscroll-behavior: contain;
+}
+
+/* 창 뒤 어두운 배경 */
+.product-modal::backdrop {
+  background: var(--color-overlay);
+}
+
+.product-modal-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+}
+
+.product-modal-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: cover; /* 비율이 달라도 찌그러지지 않게 */
+  background: var(--color-secondary);
+}
+
+.product-modal-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--space-xxl) var(--space-xl);
+}
+
+/* BEST / NEW 작은 표시 */
+.product-modal-badges {
+  display: flex;
+  gap: var(--space-6);
+  margin: 0 0 var(--space-s);
+}
+
+.product-modal-badge {
+  padding: var(--space-2) var(--space-xs);
+  border-radius: 4px;
+  color: var(--color-on-primary);
+  font-family: var(--font-title);
+  font-size: var(--font-size-tiny);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.5px;
+}
+
+.product-modal-badge.is-best {
+  background: var(--color-primary);
+}
+
+.product-modal-badge.is-new {
+  background: var(--color-accent);
+}
+
+.product-modal-name {
+  margin: 0 0 var(--space-6);
+  font-family: var(--font-title);
+  font-size: var(--font-size-section);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+.product-modal-category {
+  margin: 0 0 var(--space-m);
+  font-size: var(--font-size-desc);
+  color: var(--color-text-muted);
+}
+
+/* 가격: 할인가가 있으면 정가는 작게 취소선, 할인가를 크게 */
+.product-modal-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs);
+  margin: 0 0 var(--space-m);
+}
+
+.product-modal-price-regular {
+  font-size: var(--font-size-desc);
+  color: var(--color-text-muted);
+}
+
+.product-modal-price-main {
+  font-size: var(--font-size-section);
+  font-weight: var(--font-weight-heavy);
+  color: var(--color-accent);
+}
+
+.product-modal-desc {
+  margin: 0 0 var(--space-m);
+  font-size: var(--font-size-item);
+  line-height: 1.6;
+  color: var(--color-text-sub);
+  word-break: keep-all;
+}
+
+.product-modal-stock {
+  margin: 0;
+  padding: var(--space-6) var(--space-s);
+  border-radius: 999px;
+  background: var(--color-secondary);
+  font-size: var(--font-size-desc);
+  font-weight: var(--font-weight-medium);
+}
+
+.product-modal-stock.is-sold-out {
+  background: var(--color-text);
+  color: var(--color-on-primary);
+}
+
+/* X 버튼 */
+.product-modal-close {
+  position: absolute;
+  top: var(--space-s);
+  right: var(--space-s);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0 0 var(--space-2);
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-hero-control);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.product-modal-close:hover {
+  background: var(--color-secondary);
+}
+
+.product-modal-close:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* 화면에는 안 보이고 화면 읽기 프로그램만 읽는 글자 (정가 / 할인가) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 휴대폰(767px 이하): 화면 폭에 맞추고, 그림 위 / 글 아래로 */
+@media (max-width: 767px) {
+  .product-modal {
+    width: calc(100% - var(--space-m) * 2);
+    max-width: none;
+    max-height: calc(100dvh - var(--space-m) * 2);
+  }
+
+  .product-modal-body {
+    grid-template-columns: 1fr;
+  }
+
+  .product-modal-image {
+    height: auto;
+  }
+
+  .product-modal-info {
+    padding: var(--space-l) var(--space-l) var(--space-xl);
+  }
+
+  .product-modal-name,
+  .product-modal-price-main {
+    font-size: var(--font-size-section-small);
+  }
+}
