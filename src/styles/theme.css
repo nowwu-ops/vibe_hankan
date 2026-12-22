@@ -1,15 +1,15 @@
-/* 사이트 전체에서 쓰는 색과 글꼴. 값은 여기에서만 바꾼다. (시안: 산뜻한 자취 마켓) */
+/* 사이트 전체에서 쓰는 색과 글꼴. 값은 여기에서만 바꾼다. (시안: 한 칸 잡화점, docs/brief.md) */
 :root {
   /* 시안 색 */
-  --color-primary: #27866f; /* 주 색 */
-  --color-secondary: #c9e9dd; /* 보조 색 */
-  --color-background: #f5faf7; /* 배경 */
-  --color-text: #19352e; /* 글자 */
-  --color-accent: #c34c32; /* 강조 */
+  --color-primary: #343434; /* 주 색 */
+  --color-secondary: #e8e5de; /* 보조 색 */
+  --color-background: #fafaf8; /* 배경 */
+  --color-text: #242424; /* 글자 */
+  --color-accent: #b82b64; /* 강조 */
 
   /* 시안에 없어 따로 둔 색 */
-  --color-primary-dark: #1f6b59; /* 버튼에 마우스를 올렸을 때 */
-  --color-secondary-dark: #b4dfd0; /* 카테고리 원에 마우스를 올렸을 때 */
+  --color-primary-dark: var(--color-accent); /* 버튼에 마우스를 올렸을 때 (어두운 버튼이라 강조 색으로 바꾼다) */
+  --color-secondary-dark: #d9d4c9; /* 카테고리 원에 마우스를 올렸을 때 */
   --color-surface: #fff; /* header, 상품 카드 바탕 */
   --color-text-sub: #555;
   --color-text-muted: #777;
@@ -17,12 +17,12 @@
   --color-on-primary: #fff; /* 주 색 위의 글자 */
 
   /* 그림자와 어두운 가림막 */
-  --shadow-header: 0 4px 12px rgb(25 53 46 / 8%);
-  --color-overlay: rgb(25 53 46 / 45%);
+  --shadow-header: 0 4px 12px rgb(36 36 36 / 8%);
+  --color-overlay: rgb(36 36 36 / 45%);
   --color-hero-control: rgb(255 255 255 / 70%); /* hero 이전/다음 버튼 바탕 */
 
   /* 글꼴 */
-  --font-title: 'Gowun Dodum', sans-serif;
+  --font-title: 'IBM Plex Sans KR', sans-serif;
   --font-body: 'Noto Sans KR', sans-serif;
 
   /* 글자 크기 */
