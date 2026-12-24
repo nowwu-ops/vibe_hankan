@@ -65,6 +65,8 @@
 .header-logo {
   font-family: var(--font-title);
   grid-area: logo;
+  justify-self: start; /* 글자 부분만 눌리게 */
+  text-decoration: none;
   font-size: var(--font-size-section);
   font-weight: var(--font-weight-heavy);
   color: var(--color-primary);

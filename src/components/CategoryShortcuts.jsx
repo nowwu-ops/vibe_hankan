@@ -1,4 +1,6 @@
+import { useNavigate } from 'react-router-dom'
 import { categories } from '../data/categories.js'
+import { productsPath } from '../data/productTabs.js'
 import '../styles/category-shortcuts.css'
 
 // 카테고리 이름별 아이콘 그림
@@ -30,6 +32,8 @@ const icons = {
 }
 
 function CategoryShortcuts() {
+  const navigate = useNavigate()
+
   return (
     <section className="shortcuts" aria-labelledby="shortcuts-title">
       <h2 id="shortcuts-title" className="shortcuts-title">
@@ -38,8 +42,8 @@ function CategoryShortcuts() {
       <ul className="shortcuts-list">
         {categories.map((name) => (
           <li key={name}>
-            {/* 상품 목록 화면이 아직 없어서 눌러도 이동하지 않는다. */}
-            <button type="button" className="shortcuts-item">
+            {/* 누르면 그 카테고리 tab 이 골라진 상품 목록 화면으로 이동한다. */}
+            <button type="button" className="shortcuts-item" onClick={() => navigate(productsPath(name))}>
               <span className="shortcuts-icon">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   {icons[name]}

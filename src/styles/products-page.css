@@ -1,0 +1,48 @@
+/* 상품 목록 화면. card grid 모양은 product-list.css 를 같이 쓴다. */
+.products-page {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-xxl) var(--space-l);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+.products-page-title {
+  margin: 0 0 var(--space-l);
+  font-family: var(--font-title);
+  font-size: var(--font-size-section);
+  text-align: center;
+}
+
+/* card grid 바로 위 줄: 왼쪽 결과 개수, 오른쪽 정렬 */
+.products-page-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  margin: var(--space-l) 0 var(--space-s);
+}
+
+.products-page-count {
+  margin: 0;
+  color: var(--color-text-sub);
+  font-size: var(--font-size-desc);
+}
+
+.products-page-empty {
+  margin: 0;
+  padding: var(--space-xxl) 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-item);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .products-page {
+    padding: var(--space-xl) var(--space-s);
+  }
+
+  .products-page-title {
+    font-size: var(--font-size-section-small);
+  }
+}

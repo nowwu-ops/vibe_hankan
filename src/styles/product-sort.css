@@ -1,0 +1,28 @@
+/* 상품 목록 화면의 정렬 선택 상자 */
+.product-sort {
+  height: 40px;
+  padding: 0 var(--space-xs);
+  border: 1px solid var(--color-border);
+  border-radius: var(--space-xs);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-desc);
+  cursor: pointer;
+}
+
+.product-sort:hover {
+  border-color: var(--color-primary);
+}
+
+.product-sort:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* 아이폰은 글자가 16px 보다 작으면 누를 때 화면이 확대된다. */
+@media (max-width: 900px) {
+  .product-sort {
+    font-size: var(--font-size-item);
+  }
+}
