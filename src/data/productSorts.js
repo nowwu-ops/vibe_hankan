@@ -2,7 +2,7 @@
 export const DEFAULT_SORT = 'default'
 
 // 실제로 파는 가격: 할인가가 있으면 할인가, 없으면 정가 (card 의 가격 줄과 같은 기준)
-const sellPrice = ({ price, salePrice }) =>
+export const sellPrice = ({ price, salePrice }) =>
   salePrice != null && salePrice < price ? salePrice : price
 const saleRate = (product) => (product.price - sellPrice(product)) / product.price
 

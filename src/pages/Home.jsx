@@ -12,7 +12,6 @@ function Home() {
       <main>
         <Hero />
         <CategoryShortcuts />
-        {/* id="product-list" 는 hero 배너의 3장 버튼이 이동하는 위치다. */}
         <ProductList id="product-list" title="베스트" items={products} />
         <ProductList id="new-products" title="신상품" items={newProducts} />
         <Guide />

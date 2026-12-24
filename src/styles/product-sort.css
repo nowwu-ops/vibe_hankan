@@ -1,5 +1,6 @@
 /* 상품 목록 화면의 정렬 선택 상자 */
 .product-sort {
+  flex-shrink: 0; /* 왼쪽 글자가 길어도 줄어들지 않게 */
   height: 40px;
   padding: 0 var(--space-xs);
   border: 1px solid var(--color-border);

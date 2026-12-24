@@ -1,45 +1,40 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { productsPath } from '../data/productTabs.js'
+import { ALL_TAB, productsPath, thousandCornerPath } from '../data/productTabs.js'
 import '../styles/hero.css'
 
 // 배포 주소(base)에서도 보이도록 BASE_URL 을 붙인다.
 const base = import.meta.env.BASE_URL
 
 // 장마다 그림, 제목(줄 단위), 설명, 버튼 문구를 가진다.
-// tab 이 있으면 버튼을 누를 때 그 tab 이 골라진 상품 목록 화면으로 이동한다.
-// 3장은 이동할 곳을 나중에 정한다. 그때까지는 전처럼 메인의 베스트로 스크롤한다.
+// to 는 버튼을 누르면 이동하는 상품 목록 화면의 주소다.
 const slides = [
   {
     image: 'hero-1.png',
     title: ['천 원부터', '채우는 내 방'],
     desc: '1,000~5,000원 생활잡화를 휴대폰으로 빠르게 골라 담아요.',
     button: '상품 보러가기',
-    tab: '전체',
+    to: productsPath(ALL_TAB),
   },
   {
     image: 'hero-2.png',
     title: ['이번 주 신상', '왔어요'],
     desc: '퇴근길에 슬쩍 구경하고, 마음에 들면 가볍게 담아 가요.',
     button: '신상 구경하기',
-    tab: '신상품',
+    to: productsPath('신상품'),
   },
   {
     image: 'hero-3.png',
     title: ['천 원이면', '충분해요'],
     desc: '떨어진 생활용품, 천 원짜리로 알뜰하게 채워요.',
     button: '1,000원 코너 가기',
+    to: thousandCornerPath,
   },
 ]
 
 const AUTO_MS = 4000 // 자동으로 넘기는 간격
 const SWIPE_PX = 50 // 이만큼 밀면 넘긴 것으로 본다
 const REDUCE_MOTION = '(prefers-reduced-motion: reduce)'
-
-// HashRouter 는 주소의 # 를 화면 경로로 쓰므로, 링크 대신 직접 스크롤한다.
-function scrollToProducts() {
-  document.getElementById('product-list')?.scrollIntoView({ behavior: 'smooth' })
-}
 
 function Hero() {
   const navigate = useNavigate()
@@ -117,7 +112,7 @@ function Hero() {
                 type="button"
                 className="hero-button"
                 tabIndex={i === index ? 0 : -1}
-                onClick={() => (slide.tab ? navigate(productsPath(slide.tab)) : scrollToProducts())}
+                onClick={() => navigate(slide.to)}
               >
                 {slide.button}
               </button>

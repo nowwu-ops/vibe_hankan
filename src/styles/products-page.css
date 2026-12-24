@@ -14,17 +14,29 @@
   text-align: center;
 }
 
+/* 검색창과 그 옆의 가격대 버튼 */
+.products-page-filters {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-s);
+  margin-top: var(--space-m);
+}
+
 /* card grid 바로 위 줄: 왼쪽 결과 개수, 오른쪽 정렬 */
 .products-page-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-s);
+  min-height: 40px; /* 정렬이 숨어도 줄 높이가 그대로이게 */
   margin: var(--space-l) 0 var(--space-s);
 }
 
 .products-page-count {
+  min-width: 0;
   margin: 0;
+  overflow-wrap: anywhere; /* 긴 검색어도 화면 밖으로 넘치지 않게 */
   color: var(--color-text-sub);
   font-size: var(--font-size-desc);
 }
@@ -37,9 +49,43 @@
   text-align: center;
 }
 
+.products-page-empty p {
+  margin: 0;
+}
+
+.products-page-reset {
+  height: 44px;
+  margin-top: var(--space-m);
+  padding: 0 var(--space-l);
+  border: 1px solid var(--color-primary);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font: inherit;
+  font-size: var(--font-size-menu);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.products-page-reset:hover {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.products-page-reset:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
 @media (max-width: 900px) {
   .products-page {
     padding: var(--space-xl) var(--space-s);
+  }
+
+  /* 좁은 화면: 검색창 아래로 가격대 버튼을 내린다 */
+  .products-page-filters {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .products-page-title {

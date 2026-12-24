@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { utilMenu, categoryMenu } from '../data/menu.js'
-import { productTabs, productsPath } from '../data/productTabs.js'
+import { ALL_TAB, productsPath, thousandCornerPath } from '../data/productTabs.js'
 import '../styles/header.css'
 
 // count 가 있는 아이콘(찜, 장바구니)은 옆에 작은 숫자를 보여 준다.
@@ -33,7 +33,8 @@ const icons = [
 ]
 
 // 카테고리 메뉴는 상품 목록 화면으로 이동한다.
-// 유틸 메뉴, 아이콘, '1,000원 코너'는 아직 화면이 없어서 눌러도 이동하지 않는다.
+// 검색 아이콘은 상품 목록 화면의 검색창으로 간다.
+// 유틸 메뉴, 찜, 장바구니는 아직 화면이 없어서 눌러도 이동하지 않는다.
 function Header() {
   const navigate = useNavigate()
   const [scrolled, setScrolled] = useState(false)
@@ -69,11 +70,22 @@ function Header() {
     }
   }, [menuOpen])
 
-  // 상품 목록에 같은 이름의 tab 이 있는 메뉴만 이동한다. ('1,000원 코너'는 아직 없다)
+  // '1,000원 코너'는 가격대가 골라진 주소로, 나머지는 같은 이름의 tab 으로 이동한다.
   function onCategoryClick(name) {
-    if (!productTabs.includes(name)) return
     setMenuOpen(false)
-    navigate(productsPath(name))
+    navigate(name === '1,000원 코너' ? thousandCornerPath : productsPath(name))
+  }
+
+  // 상품 목록 화면이면 tab, 정렬, 검색어는 그대로 두고 맨 위 검색창에 초점만 둔다.
+  // 다른 화면이면 상품 목록으로 이동하고, 초점은 ProductSearch 가 둔다.
+  function onSearchClick() {
+    const input = document.getElementById('product-search')
+    if (input) {
+      window.scrollTo(0, 0)
+      input.focus({ preventScroll: true })
+    } else {
+      navigate(productsPath(ALL_TAB), { state: { focusSearch: true } })
+    }
   }
 
   return (
@@ -110,6 +122,7 @@ function Header() {
                   type="button"
                   aria-label={count === undefined ? label : `${label} ${count}개`}
                   title={label}
+                  onClick={label === '검색' ? onSearchClick : undefined}
                 >
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     {shape}

@@ -1,4 +1,5 @@
 import { categories } from './categories.js'
+import { ALL_PRICE } from './priceRanges.js'
 import { DEFAULT_SORT } from './productSorts.js'
 import { allProducts, products, newProducts } from './products.js'
 
@@ -14,12 +15,23 @@ export function getTabProducts(tab) {
   return allProducts.filter((product) => product.category === tab)
 }
 
-// tab(과 정렬)이 골라진 상품 목록 화면의 주소 (예: '수납' → /products?tab=수납)
-// 처음 상태인 '전체'와 기본순은 주소에 적지 않는다.
-export function productsPath(tab, sort = DEFAULT_SORT) {
+// 이름에 검색어가 들어 있는 상품만 남긴다. 띄어쓰기와 영문 대소문자는 따지지 않는다.
+const simplify = (text) => text.replace(/\s/g, '').toLowerCase()
+export function searchProducts(items, query) {
+  return items.filter((product) => simplify(product.name).includes(simplify(query)))
+}
+
+// tab(과 정렬, 검색어, 가격대)이 골라진 상품 목록 화면의 주소 (예: '수납' → /products?tab=수납)
+// 처음 상태인 '전체', 기본순, 빈 검색어, 가격대 전체는 주소에 적지 않는다.
+export function productsPath(tab, { sort = DEFAULT_SORT, query = '', price = ALL_PRICE } = {}) {
   const params = new URLSearchParams()
   if (tab !== ALL_TAB) params.set('tab', tab)
   if (sort !== DEFAULT_SORT) params.set('sort', sort)
-  const query = params.toString()
-  return query ? `/products?${query}` : '/products'
+  if (price !== ALL_PRICE) params.set('price', price)
+  if (query) params.set('q', query)
+  const search = params.toString()
+  return search ? `/products?${search}` : '/products'
 }
+
+// '1,000원 코너'의 주소: tab 은 '전체', 가격대는 '1,000원' (GNB 와 hero 3장이 같이 쓴다)
+export const thousandCornerPath = productsPath(ALL_TAB, { price: '1000' })

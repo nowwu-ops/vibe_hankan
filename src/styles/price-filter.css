@@ -1,0 +1,41 @@
+/* 상품 목록 화면의 가격대 버튼. 화면보다 길면 옆으로 밀어서 본다. */
+.price-filter {
+  position: relative; /* 고른 버튼 위치를 재는 기준 */
+  display: flex;
+  gap: var(--space-6);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.price-filter::-webkit-scrollbar {
+  display: none;
+}
+
+.price-filter-button {
+  flex-shrink: 0;
+  height: 40px;
+  padding: 0 var(--space-s);
+  border: 1px solid var(--color-border);
+  border-radius: var(--space-xs);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-desc);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.price-filter-button:hover {
+  border-color: var(--color-primary);
+}
+
+.price-filter-button.is-active {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.price-filter-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px; /* 스크롤 영역에 잘리지 않게 안쪽으로 */
+}
