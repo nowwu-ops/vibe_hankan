@@ -30,6 +30,7 @@
 
 /* 카드 전체를 누르는 버튼: 기본 버튼 모양을 지운다 */
 .product-card-button {
+  position: relative; /* 뱃지 위치의 기준 */
   display: block;
   width: 100%;
   padding: 0;
@@ -59,6 +60,33 @@
   object-fit: cover; /* 비율이 달라도 찌그러지지 않게 */
 }
 
+/* 이미지 왼쪽 위 BEST / NEW 뱃지 (상세 modal 의 표시와 같은 모양) */
+.product-badges {
+  position: absolute;
+  top: var(--space-s);
+  left: var(--space-s);
+  display: flex;
+  gap: var(--space-6);
+}
+
+.product-badge {
+  padding: var(--space-2) var(--space-xs);
+  border-radius: 4px;
+  color: var(--color-on-primary);
+  font-family: var(--font-title);
+  font-size: var(--font-size-tiny);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.5px;
+}
+
+.product-badge.is-best {
+  background: var(--color-primary);
+}
+
+.product-badge.is-new {
+  background: var(--color-accent);
+}
+
 .product-info,
 .product-name,
 .product-price {
@@ -83,6 +111,25 @@
   color: var(--color-accent);
 }
 
+/* 할인 상품의 가격 줄: 정가(작고 흐리게, 취소선) + 할인가(크게) + 할인률 */
+.product-price-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-6);
+}
+
+.product-price-regular {
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+
+.product-price-rate {
+  font-size: var(--font-size-desc);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
 /* 좁은 화면: 2열 */
 @media (max-width: 900px) {
   .products {
@@ -100,5 +147,22 @@
 
   .product-info {
     padding: var(--space-10) var(--space-s);
+  }
+}
+
+/* 아주 좁은 휴대폰: 할인 가격 줄이 두 줄이 되어 card 가 길어지지 않게 글자를 줄인다 */
+@media (max-width: 380px) {
+  .product-price-line {
+    column-gap: var(--space-2);
+  }
+
+  .product-price-line .product-price {
+    font-size: var(--font-size-item);
+    line-height: calc(var(--font-size-section-small) * 1.45);
+  }
+
+  .product-price-regular,
+  .product-price-rate {
+    font-size: var(--font-size-tiny);
   }
 }
