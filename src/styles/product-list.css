@@ -7,14 +7,14 @@
 
 .products-title {
   font-family: var(--font-title);
-  margin: 0 0 var(--space-l);
-  font-size: var(--font-size-section);
+  margin: 0 0 var(--space-32);
+  font-size: var(--font-size-section-title);
   text-align: center;
 }
 
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: var(--space-m);
   margin: 0;
   padding: 0;
@@ -157,7 +157,8 @@
   }
 
   .products-title {
-    font-size: var(--font-size-section-small);
+    margin-bottom: var(--space-24);
+    font-size: var(--font-size-section-title-small);
   }
 
   .products-grid {
@@ -168,17 +169,20 @@
   .product-info {
     padding: var(--space-10) var(--space-s);
   }
+
+  .product-name {
+    font-size: var(--font-size-desc);
+  }
+
+  .product-price {
+    font-size: var(--font-size-item);
+  }
 }
 
 /* 아주 좁은 휴대폰: 할인 가격 줄이 두 줄이 되어 card 가 길어지지 않게 글자를 줄인다 */
 @media (max-width: 380px) {
   .product-price-line {
     column-gap: var(--space-2);
-  }
-
-  .product-price-line .product-price {
-    font-size: var(--font-size-item);
-    line-height: calc(var(--font-size-section-small) * 1.45);
   }
 
   .product-price-regular,

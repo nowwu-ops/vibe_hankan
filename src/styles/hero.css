@@ -41,7 +41,7 @@
   justify-content: center;
   box-sizing: border-box;
   max-width: calc(var(--content-width) + var(--space-l) * 2); /* 좌우 여백을 뺀 글 폭이 다른 영역과 같게 */
-  min-height: 360px;
+  min-height: 480px;
   margin: 0 auto;
   padding: var(--space-xxl) var(--space-l);
 }
@@ -153,7 +153,7 @@
 
   .hero-inner {
     position: relative; /* 반투명 막 위에 글자가 오게 */
-    min-height: 320px;
+    min-height: 390px;
     padding: var(--space-xl) var(--space-s) var(--space-xxl); /* 아래는 점 버튼 자리 */
   }
 

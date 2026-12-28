@@ -7,9 +7,9 @@
 }
 
 .guide-title {
-  margin: 0 0 var(--space-l);
+  margin: 0 0 var(--space-32);
   font-family: var(--font-title);
-  font-size: var(--font-size-section);
+  font-size: var(--font-size-section-title);
   text-align: center;
 }
 
@@ -59,7 +59,8 @@
   }
 
   .guide-title {
-    font-size: var(--font-size-section-small);
+    margin-bottom: var(--space-24);
+    font-size: var(--font-size-section-title-small);
   }
 
   .guide-list {

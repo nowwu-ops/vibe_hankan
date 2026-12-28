@@ -1,9 +1,10 @@
 /* 상품 card 의 찜(하트) 버튼 */
 .wish-button {
+  position: relative; /* 누르는 영역의 기준 */
   display: grid;
   place-items: center;
-  width: 44px; /* 손가락으로 누르기 쉬운 크기 */
-  height: 44px;
+  width: 36px; /* 보이는 원 크기 */
+  height: 36px;
   padding: 0;
   border: 1px solid var(--color-border);
   border-radius: 50%;
@@ -12,9 +13,17 @@
   cursor: pointer;
 }
 
+/* 누르는 영역은 손가락으로 누르기 쉽게 44px 로 넓힌다 (테두리 1px + 바깥 4px) */
+.wish-button::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+}
+
 .wish-button svg {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;

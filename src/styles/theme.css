@@ -26,6 +26,8 @@
   --font-body: 'Noto Sans KR', sans-serif;
 
   /* 글자 크기 */
+  --font-size-section-title: 28px; /* 메인 섹션 제목 */
+  --font-size-section-title-small: 20px; /* 메인 섹션 제목 (좁은 화면) */
   --font-size-section: 22px;
   --font-size-section-small: 18px;
   --font-size-item: 16px;
@@ -58,6 +60,7 @@
   --space-24: 24px;
   --space-26: 26px;
   --space-32: 32px;
+  --shortcuts-gap: 100px; /* 카테고리 아이콘 원 사이 (넓은 화면) */
   --hero-art-space: 170px; /* 좁은 화면에서 hero 그림이 보일 자리 */
   --radius-card: 12px;
   --content-width: 1080px;
