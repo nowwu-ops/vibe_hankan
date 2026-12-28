@@ -8,7 +8,7 @@
 /* 양옆을 X 버튼 너비만큼 비워 글자를 가운데에 두고, 넘치면 말줄임표로 줄인다 */
 .top-banner-text {
   margin: 0;
-  padding: 0 44px;
+  padding: 0 calc(var(--section-side) + 31px);
   overflow: hidden;
   font-size: var(--font-size-desc);
   font-weight: var(--font-weight-medium);
@@ -21,7 +21,7 @@
 .top-banner-close {
   position: absolute;
   top: 0;
-  right: 0;
+  right: calc(var(--section-side) - 13px); /* X 그림의 오른쪽 끝을 1200px 내용에 맞춘다 (버튼 안 여백 13px) */
   display: flex;
   align-items: center;
   justify-content: center;

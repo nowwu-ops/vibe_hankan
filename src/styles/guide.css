@@ -1,13 +1,12 @@
 .guide {
-  max-width: var(--content-width);
-  margin: 0 auto;
-  padding: var(--space-xxl) var(--space-l);
+  padding: var(--section-space) var(--section-side);
+  background: var(--color-surface);
   color: var(--color-text);
   font-family: var(--font-body);
 }
 
 .guide-title {
-  margin: 0 0 var(--space-32);
+  margin: 0 0 var(--section-title-space);
   font-family: var(--font-title);
   font-size: var(--font-size-section-title);
   text-align: center;
@@ -55,11 +54,10 @@
 /* 좁은 화면: 세로로 (media query 의 폭에는 CSS 변수를 쓸 수 없다) */
 @media (max-width: 900px) {
   .guide {
-    padding: var(--space-xl) var(--space-s);
+    padding: var(--section-space-small) var(--section-side);
   }
 
   .guide-title {
-    margin-bottom: var(--space-24);
     font-size: var(--font-size-section-title-small);
   }
 

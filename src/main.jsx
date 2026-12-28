@@ -3,6 +3,14 @@ import { createRoot } from 'react-dom/client'
 import { HashRouter, Routes, Route } from 'react-router-dom'
 import Home from './pages/Home.jsx'
 import Products from './pages/Products.jsx'
+import Cart from './pages/Cart.jsx'
+import Checkout from './pages/Checkout.jsx'
+import Orderdone from './pages/Orderdone.jsx'
+import Login from './pages/Login.jsx'
+import Signup from './pages/Signup.jsx'
+import Mypage from './pages/Mypage.jsx'
+import Admin from './pages/Admin.jsx'
+import NotFound from './pages/NotFound.jsx'
 import Footer from './components/Footer.jsx'
 import ScrollToTop from './components/ScrollToTop.jsx'
 import TopBanner from './components/TopBanner.jsx'
@@ -21,6 +29,15 @@ createRoot(document.getElementById('root')).render(
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/orderdone" element={<Orderdone />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/mypage" element={<Mypage />} />
+          <Route path="/admin" element={<Admin />} />
+          {/* 위에 없는 주소 */}
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </WishProvider>
       {/* 모든 화면 맨 아래에 나오도록 Routes 바깥에 둔다. */}

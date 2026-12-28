@@ -10,6 +10,7 @@
   /* 시안에 없어 따로 둔 색 */
   --color-primary-dark: var(--color-accent); /* 버튼에 마우스를 올렸을 때 (어두운 버튼이라 강조 색으로 바꾼다) */
   --color-secondary-dark: #d9d4c9; /* 카테고리 원에 마우스를 올렸을 때 */
+  --color-secondary-light: #f4f2ef; /* 카테고리 바로가기, 신상품 배경 (보조 색을 흰색과 반씩 섞은 연한 색) */
   --color-surface: #fff; /* header, 상품 카드 바탕 */
   --color-text-sub: #555;
   --color-text-muted: #777;
@@ -60,9 +61,14 @@
   --space-24: 24px;
   --space-26: 26px;
   --space-32: 32px;
+  /* 메인 섹션 여백. 배경은 화면 끝까지 채우고 내용은 --content-width 안에 둔다 */
+  --section-space: 80px; /* 섹션 위아래 */
+  --section-space-small: 40px; /* 섹션 위아래 (좁은 화면) */
+  --section-title-space: 24px; /* 섹션 제목과 내용 사이 */
+  --section-side: max(var(--space-l), calc((100% - var(--content-width)) / 2)); /* 섹션 좌우 */
   --shortcuts-gap: 100px; /* 카테고리 아이콘 원 사이 (넓은 화면) */
   --hero-art-space: 170px; /* 좁은 화면에서 hero 그림이 보일 자리 */
   --radius-card: 12px;
-  --content-width: 1080px;
+  --content-width: 1200px;
   --header-util-height: 28px;
 }

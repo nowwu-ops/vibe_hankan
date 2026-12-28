@@ -52,6 +52,15 @@
   color: var(--color-text-muted);
 }
 
+/* 지금 보고 있는 화면의 메뉴 (주 색이 글자 색과 비슷해서 밑줄도 긋는다) */
+.header button[aria-current='page'],
+.drawer button[aria-current='page'] {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
 /* 메인 줄: 로고 / 카테고리(가운데) / 아이콘 */
 .header-main {
   display: grid;
@@ -133,10 +142,6 @@ html {
 
 /* 좁은 화면: 카테고리를 아랫줄로 내리고, 넘치면 줄을 바꾼다 */
 @media (max-width: 900px) {
-  .header-inner {
-    padding: 0 var(--space-s);
-  }
-
   .header-util ul {
     gap: var(--space-10);
     font-size: var(--font-size-tiny);

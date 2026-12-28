@@ -7,6 +7,12 @@ import { allProducts, products, newProducts } from './products.js'
 export const ALL_TAB = '전체'
 export const productTabs = [ALL_TAB, ...categories, '베스트', '신상품']
 
+// 주소의 tab 을 읽는다. 없거나 모르는 이름이면 '전체'
+export function readTab(searchParams) {
+  const tab = searchParams.get('tab')
+  return productTabs.includes(tab) ? tab : ALL_TAB
+}
+
 // 고른 tab 에 보여 줄 상품
 export function getTabProducts(tab) {
   if (tab === ALL_TAB) return allProducts

@@ -1,0 +1,52 @@
+/* 준비 중 화면 (장바구니, 주문서, 주문완료, 로그인, 회원가입, 마이페이지, 관리자)과 없는 주소 화면 */
+.coming-soon {
+  box-sizing: border-box;
+  min-height: 50vh; /* 내용이 짧아도 footer 가 너무 위로 올라오지 않게 */
+  padding: var(--section-space) var(--section-side);
+  color: var(--color-text);
+  text-align: center;
+}
+
+.coming-soon-title {
+  margin: 0 0 var(--section-title-space);
+  font-family: var(--font-title);
+  font-size: var(--font-size-section-title);
+}
+
+.coming-soon-text {
+  margin: 0;
+  color: var(--color-text-sub);
+  font-size: var(--font-size-item);
+}
+
+/* 없는 주소 화면의 '메인으로 가기' 버튼 */
+.coming-soon-button {
+  display: inline-block;
+  padding: 0 var(--space-xl);
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--font-size-menu);
+  font-weight: var(--font-weight-medium);
+  line-height: 44px;
+  text-decoration: none;
+}
+
+.coming-soon-button:hover {
+  background: var(--color-primary-dark);
+}
+
+.coming-soon-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .coming-soon {
+    padding: var(--section-space-small) var(--section-side);
+  }
+
+  .coming-soon-title {
+    font-size: var(--font-size-section-title-small);
+  }
+}

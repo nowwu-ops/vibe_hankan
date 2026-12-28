@@ -1,13 +1,17 @@
 .products {
-  max-width: var(--content-width);
-  margin: 0 auto;
-  padding: var(--space-xxl) var(--space-l);
+  padding: var(--section-space) var(--section-side);
+  background: var(--color-surface);
   color: var(--color-text);
+}
+
+/* 베스트(흰색)와 나뉘어 보이게 신상품은 아주 밝은 보조 색을 쓴다 */
+#new-products {
+  background: var(--color-secondary-light);
 }
 
 .products-title {
   font-family: var(--font-title);
-  margin: 0 0 var(--space-32);
+  margin: 0 0 var(--section-title-space);
   font-size: var(--font-size-section-title);
   text-align: center;
 }
@@ -150,14 +154,38 @@
   color: var(--color-text);
 }
 
+/* 제목은 가운데, '더 보기'는 오른쪽 끝 */
+.products-heading {
+  position: relative;
+}
+
+.products-more {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  color: var(--color-text-sub);
+  font-size: var(--font-size-desc);
+  line-height: 44px; /* 손가락으로 누르기 쉬운 높이 */
+  text-decoration: none;
+  transform: translateY(-50%);
+}
+
+.products-more:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.products-more:focus-visible {
+  outline: 2px solid var(--color-accent);
+}
+
 /* 좁은 화면: 2열 */
 @media (max-width: 900px) {
   .products {
-    padding: var(--space-xl) var(--space-s);
+    padding: var(--section-space-small) var(--section-side);
   }
 
   .products-title {
-    margin-bottom: var(--space-24);
     font-size: var(--font-size-section-title-small);
   }
 

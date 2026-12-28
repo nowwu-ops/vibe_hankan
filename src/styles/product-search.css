@@ -1,8 +1,7 @@
 /* 상품 목록 화면의 검색창 */
 .product-search {
   position: relative; /* 돋보기 위치의 기준 */
-  flex: 1;
-  max-width: 420px;
+  width: 320px;
 }
 
 .product-search-icon {
@@ -86,9 +85,9 @@
   outline-offset: 2px;
 }
 
-@media (max-width: 900px) {
+/* 휴대폰: 화면 폭을 채운다 */
+@media (max-width: 767px) {
   .product-search {
-    flex: none;
-    max-width: none;
+    width: 100%;
   }
 }

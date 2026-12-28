@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { flushSync } from 'react-dom'
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { utilMenu, categoryMenu } from '../data/menu.js'
-import { ALL_TAB, productsPath, thousandCornerPath } from '../data/productTabs.js'
+import { ALL_TAB, productsPath, readTab, thousandCornerPath } from '../data/productTabs.js'
 import { useWish } from './useWish.js'
 import '../styles/header.css'
 
 // count 가 있는 아이콘(찜, 장바구니)은 옆에 작은 숫자를 보여 준다.
 // 찜 숫자는 Header 안에서 실제 찜한 개수로 바꾼다.
+// to 는 누르면 이동하는 화면의 주소. 검색은 상품 목록의 검색창으로 간다.
 const icons = [
   {
     label: '검색',
@@ -19,11 +21,13 @@ const icons = [
   },
   {
     label: '찜',
+    to: '/mypage',
     count: 0,
     shape: <path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.4 12 20 12 20Z" />,
   },
   {
     label: '장바구니',
+    to: '/cart',
     count: 0,
     shape: (
       <>
@@ -36,10 +40,16 @@ const icons = [
 
 // 카테고리 메뉴는 상품 목록 화면으로 이동한다.
 // 검색 아이콘은 상품 목록 화면의 검색창으로 간다.
-// 유틸 메뉴, 찜, 장바구니는 아직 화면이 없어서 눌러도 이동하지 않는다.
+// 유틸 메뉴는 각 화면으로, 고객센터는 지금 화면의 footer 로 이동한다.
+// 지금 보고 있는 화면의 메뉴는 aria-current 로 표시하고, 주 색과 밑줄로 보여 준다.
 function Header() {
   const navigate = useNavigate()
   const { wishIds } = useWish()
+  const { pathname } = useLocation()
+  const [searchParams] = useSearchParams()
+  // 상품 목록 화면에서 고른 tab. 다른 화면이면 null
+  const currentTab = pathname === '/products' ? readTab(searchParams) : null
+  const currentMark = (isCurrent) => (isCurrent ? 'page' : undefined)
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButtonRef = useRef(null)
@@ -79,6 +89,14 @@ function Header() {
     navigate(name === '1,000원 코너' ? thousandCornerPath : productsPath(name))
   }
 
+  // 주소가 있으면 그 화면으로, 없으면(고객센터) 지금 화면의 footer 고객센터로 내려간다.
+  function onUtilClick(to) {
+    // 휴대폰 메뉴를 완전히 닫은 다음에 내려가야 중간에 멈추지 않는다.
+    flushSync(() => setMenuOpen(false))
+    if (to) navigate(to)
+    else document.getElementById('customer-center').scrollIntoView()
+  }
+
   // 상품 목록 화면이면 tab, 정렬, 검색어는 그대로 두고 맨 위 검색창에 초점만 둔다.
   // 다른 화면이면 상품 목록으로 이동하고, 초점은 ProductSearch 가 둔다.
   function onSearchClick() {
@@ -97,9 +115,9 @@ function Header() {
       <div className="header-inner">
         <nav className="header-util" aria-label="유틸 메뉴">
           <ul>
-            {utilMenu.map((name) => (
+            {utilMenu.map(({ name, to }) => (
               <li key={name}>
-                <button type="button">{name}</button>
+                <button type="button" aria-current={currentMark(to === pathname)} onClick={() => onUtilClick(to)}>{name}</button>
               </li>
             ))}
           </ul>
@@ -112,14 +130,14 @@ function Header() {
             <ul>
               {categoryMenu.map((name) => (
                 <li key={name}>
-                  <button type="button" onClick={() => onCategoryClick(name)}>{name}</button>
+                  <button type="button" aria-current={currentMark(name === currentTab)} onClick={() => onCategoryClick(name)}>{name}</button>
                 </li>
               ))}
             </ul>
           </nav>
 
           <ul className="header-icons">
-            {icons.map(({ label, count: baseCount, shape }) => {
+            {icons.map(({ label, to, count: baseCount, shape }) => {
               const count = label === '찜' ? wishIds.length : baseCount
               return (
               <li key={label}>
@@ -127,7 +145,7 @@ function Header() {
                   type="button"
                   aria-label={count === undefined ? label : `${label} ${count}개`}
                   title={label}
-                  onClick={label === '검색' ? onSearchClick : undefined}
+                  onClick={to ? () => navigate(to) : onSearchClick}
                 >
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     {shape}
@@ -177,16 +195,16 @@ function Header() {
           <ul className="drawer-category">
             {categoryMenu.map((name) => (
               <li key={name}>
-                <button type="button" onClick={() => onCategoryClick(name)}>{name}</button>
+                <button type="button" aria-current={currentMark(name === currentTab)} onClick={() => onCategoryClick(name)}>{name}</button>
               </li>
             ))}
           </ul>
         </nav>
         <nav aria-label="유틸 메뉴">
           <ul className="drawer-util">
-            {utilMenu.map((name) => (
+            {utilMenu.map(({ name, to }) => (
               <li key={name}>
-                <button type="button">{name}</button>
+                <button type="button" aria-current={currentMark(to === pathname)} onClick={() => onUtilClick(to)}>{name}</button>
               </li>
             ))}
           </ul>

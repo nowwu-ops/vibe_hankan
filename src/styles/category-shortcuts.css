@@ -1,13 +1,12 @@
 .shortcuts {
-  max-width: var(--content-width);
-  margin: 0 auto;
-  padding: var(--space-xxl) var(--space-l);
+  padding: var(--section-space) var(--section-side);
+  background: var(--color-secondary-light);
   color: var(--color-text);
 }
 
 .shortcuts-title {
   font-family: var(--font-title);
-  margin: 0 0 var(--space-32);
+  margin: 0 0 var(--section-title-space);
   font-size: var(--font-size-section-title);
   text-align: center;
 }
@@ -64,11 +63,10 @@
 
 @media (max-width: 900px) {
   .shortcuts {
-    padding: var(--space-xl) var(--space-s);
+    padding: var(--section-space-small) var(--section-side);
   }
 
   .shortcuts-title {
-    margin-bottom: var(--space-24);
     font-size: var(--font-size-section-title-small);
   }
 

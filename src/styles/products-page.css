@@ -18,7 +18,7 @@
 .products-page-filters {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between; /* 양 끝을 card 와 맞춘다 */
   gap: var(--space-s);
   margin-top: var(--space-m);
 }
@@ -79,16 +79,18 @@
 
 @media (max-width: 900px) {
   .products-page {
-    padding: var(--space-xl) var(--space-s);
-  }
-
-  /* 좁은 화면: 검색창 아래로 가격대 버튼을 내린다 */
-  .products-page-filters {
-    flex-direction: column;
-    align-items: stretch;
+    padding: var(--space-xl) var(--space-l);
   }
 
   .products-page-title {
     font-size: var(--font-size-section-small);
+  }
+}
+
+/* 휴대폰: 검색창 아래로 가격대 버튼을 내린다 */
+@media (max-width: 767px) {
+  .products-page-filters {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

@@ -154,7 +154,7 @@
   .hero-inner {
     position: relative; /* 반투명 막 위에 글자가 오게 */
     min-height: 390px;
-    padding: var(--space-xl) var(--space-s) var(--space-xxl); /* 아래는 점 버튼 자리 */
+    padding: var(--space-xl) var(--space-l) var(--space-xxl); /* 아래는 점 버튼 자리 */
   }
 
   .hero-title {
@@ -164,6 +164,24 @@
   .hero-desc {
     margin: var(--space-s) 0 var(--space-18);
     font-size: var(--font-size-menu);
+  }
+}
+
+/* 1200px 내용과 양 끝 화살표가 겹치는 너비: 화살표 두 개를 내용 오른쪽 아래로 모은다 */
+@media (max-width: 1360px) {
+  .hero-arrow {
+    top: auto;
+    bottom: var(--space-m);
+    transform: none;
+  }
+
+  .hero-prev {
+    left: auto;
+    right: calc(var(--section-side) + 44px + var(--space-xs));
+  }
+
+  .hero-next {
+    right: var(--section-side);
   }
 }
 

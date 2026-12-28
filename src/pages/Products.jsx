@@ -10,9 +10,9 @@ import { ALL_PRICE, filterByPrice, priceRanges } from '../data/priceRanges.js'
 import { DEFAULT_SORT, productSorts, sortProducts } from '../data/productSorts.js'
 import {
   ALL_TAB,
-  productTabs,
   getTabProducts,
   productsPath,
+  readTab,
   searchProducts,
 } from '../data/productTabs.js'
 import '../styles/products-page.css'
@@ -24,9 +24,7 @@ function Products() {
   const navigate = useNavigate()
   // 고른 tab, 정렬, 가격대, 검색어는 주소에서 읽는다. 그래서 새로고침해도 유지된다.
   const [searchParams] = useSearchParams()
-  const tabInUrl = searchParams.get('tab')
-  // 주소에 tab 이 없거나 모르는 이름이면 '전체'
-  const tab = productTabs.includes(tabInUrl) ? tabInUrl : ALL_TAB
+  const tab = readTab(searchParams)
   const sortInUrl = searchParams.get('sort')
   const sort = productSorts.some(({ id }) => id === sortInUrl) ? sortInUrl : DEFAULT_SORT
   const priceInUrl = searchParams.get('price')
