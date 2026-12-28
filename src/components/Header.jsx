@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { utilMenu, categoryMenu } from '../data/menu.js'
 import { ALL_TAB, productsPath, thousandCornerPath } from '../data/productTabs.js'
+import { useWish } from './useWish.js'
 import '../styles/header.css'
 
 // count 가 있는 아이콘(찜, 장바구니)은 옆에 작은 숫자를 보여 준다.
+// 찜 숫자는 Header 안에서 실제 찜한 개수로 바꾼다.
 const icons = [
   {
     label: '검색',
@@ -37,6 +39,7 @@ const icons = [
 // 유틸 메뉴, 찜, 장바구니는 아직 화면이 없어서 눌러도 이동하지 않는다.
 function Header() {
   const navigate = useNavigate()
+  const { wishIds } = useWish()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButtonRef = useRef(null)
@@ -116,7 +119,9 @@ function Header() {
           </nav>
 
           <ul className="header-icons">
-            {icons.map(({ label, count, shape }) => (
+            {icons.map(({ label, count: baseCount, shape }) => {
+              const count = label === '찜' ? wishIds.length : baseCount
+              return (
               <li key={label}>
                 <button
                   type="button"
@@ -130,7 +135,8 @@ function Header() {
                   {count !== undefined && <span className="header-count">{count}</span>}
                 </button>
               </li>
-            ))}
+              )
+            })}
             {/* 햄버거 버튼: 휴대폰 화면에서만 보인다. */}
             <li>
               <button

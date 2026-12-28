@@ -1,0 +1,37 @@
+/* 상품 card 의 찜(하트) 버튼 */
+.wish-button {
+  display: grid;
+  place-items: center;
+  width: 44px; /* 손가락으로 누르기 쉬운 크기 */
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.wish-button svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.wish-button:hover,
+.wish-button[aria-pressed='true'] {
+  color: var(--color-accent);
+}
+
+/* 찜한 상품: 속이 채워진 하트 */
+.wish-button[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+
+.wish-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}

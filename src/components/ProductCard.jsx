@@ -1,7 +1,9 @@
+import WishButton from './WishButton.jsx'
+
 // 원 단위 가격 글자 (예: 2500 → "2,500원")
 const won = (price) => `${price.toLocaleString('ko-KR')}원`
 
-function ProductCard({ name, price, salePrice, image, isBest, isNew, onSelect }) {
+function ProductCard({ id, name, price, salePrice, image, isBest, isNew, onSelect }) {
   // 배포 주소(base)에서도 보이도록 BASE_URL 을 붙인다.
   const src = `${import.meta.env.BASE_URL}images/${image}`
 
@@ -45,6 +47,10 @@ function ProductCard({ name, price, salePrice, image, isBest, isNew, onSelect })
           )}
         </span>
       </button>
+      {/* 버튼 안에 버튼을 넣을 수 없어 상세 창 버튼 바깥에 두고, 이미지 위에 겹친다. */}
+      <div className="product-wish">
+        <WishButton id={id} name={name} />
+      </div>
     </li>
   )
 }

@@ -1,0 +1,49 @@
+/* GNB 위 띠배너. 고정하지 않아서 스크롤하면 위로 올라간다 */
+.top-banner {
+  position: relative;
+  background: var(--color-accent);
+  color: var(--color-on-primary);
+}
+
+/* 양옆을 X 버튼 너비만큼 비워 글자를 가운데에 두고, 넘치면 말줄임표로 줄인다 */
+.top-banner-text {
+  margin: 0;
+  padding: 0 44px;
+  overflow: hidden;
+  font-size: var(--font-size-desc);
+  font-weight: var(--font-weight-medium);
+  line-height: 40px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top-banner-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.top-banner-close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+.top-banner-close svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
