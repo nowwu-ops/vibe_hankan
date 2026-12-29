@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom'
 import Header from '../components/Header.jsx'
 import PriceFilter from '../components/PriceFilter.jsx'
@@ -18,6 +19,7 @@ import {
 import '../styles/products-page.css'
 
 const URL_WAIT_MS = 300 // 입력을 멈추고 이만큼 지나면 검색어를 주소에 적는다
+const PAGE_SIZE = 12 // 처음에 보여 주고, '더보기'를 누를 때마다 더 보여 주는 상품 개수
 
 // 상품 목록 화면 (주소: #/products, tab 을 고르면 #/products?tab=수납)
 function Products() {
@@ -62,6 +64,24 @@ function Products() {
     sort,
   )
 
+  // 지금 보여 주는 최대 개수. tab, 검색어, 가격대가 바뀌면 처음 개수로 돌아간다. (정렬은 그대로)
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
+  const listKey = JSON.stringify([tab, query, price])
+  const [lastListKey, setLastListKey] = useState(listKey)
+  if (listKey !== lastListKey) {
+    setLastListKey(listKey)
+    setVisibleCount(PAGE_SIZE)
+  }
+
+  // 더 보여 준 다음, 새로 나온 첫 상품에 초점을 둔다. (버튼이 사라져도 키보드로 이어서 볼 수 있게)
+  const listRef = useRef(null)
+  function onMoreClick() {
+    flushSync(() => setVisibleCount(visibleCount + PAGE_SIZE))
+    listRef.current
+      .querySelectorAll('.product-card-button')
+      [visibleCount]?.focus({ preventScroll: true })
+  }
+
   // 상품이 없을 때의 문구. 가격대를 골랐으면 '조건 지우기' 버튼도 보여 준다.
   const hasPrice = price !== ALL_PRICE
   let emptyMessage = '준비 중인 상품입니다'
@@ -98,8 +118,16 @@ function Products() {
           )}
         </div>
         {items.length > 0 ? (
-          // key: tab 이 바뀌면 열려 있던 상세 modal 을 닫는다.
-          <ProductGrid key={tab} items={items} />
+          <div ref={listRef}>
+            {/* key: tab 이 바뀌면 열려 있던 상세 modal 을 닫는다. */}
+            <ProductGrid key={tab} items={items.slice(0, visibleCount)} />
+            {/* 남은 상품이 있을 때만 나온다. 예: '더보기 (12/24)' */}
+            {items.length > visibleCount && (
+              <button type="button" className="products-page-more" onClick={onMoreClick}>
+                더보기 ({visibleCount}/{items.length})
+              </button>
+            )}
+          </div>
         ) : (
           <div className="products-page-empty">
             <p>{emptyMessage}</p>

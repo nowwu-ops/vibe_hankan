@@ -19,6 +19,7 @@
 
   /* 그림자와 어두운 가림막 */
   --shadow-header: 0 4px 12px rgb(36 36 36 / 8%);
+  --shadow-card: 0 8px 20px rgb(36 36 36 / 12%); /* 상품 card 에 마우스를 올렸을 때 */
   --color-overlay: rgb(36 36 36 / 45%);
   --color-hero-control: rgb(255 255 255 / 70%); /* hero 이전/다음 버튼 바탕 */
 
