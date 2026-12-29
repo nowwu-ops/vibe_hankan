@@ -15,6 +15,7 @@ import Footer from './components/Footer.jsx'
 import ScrollToTop from './components/ScrollToTop.jsx'
 import TopBanner from './components/TopBanner.jsx'
 import WishProvider from './components/WishProvider.jsx'
+import CartProvider from './components/CartProvider.jsx'
 import './styles/theme.css'
 import './styles/global.css'
 
@@ -26,19 +27,22 @@ createRoot(document.getElementById('root')).render(
       <TopBanner />
       {/* 화면을 옮겨도 찜한 상품이 유지되게 한다. */}
       <WishProvider>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/products" element={<Products />} />
-          <Route path="/cart" element={<Cart />} />
-          <Route path="/checkout" element={<Checkout />} />
-          <Route path="/orderdone" element={<Orderdone />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<Signup />} />
-          <Route path="/mypage" element={<Mypage />} />
-          <Route path="/admin" element={<Admin />} />
-          {/* 위에 없는 주소 */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        {/* 화면을 옮겨도 장바구니에 담은 상품이 유지되게 한다. */}
+        <CartProvider>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/checkout" element={<Checkout />} />
+            <Route path="/orderdone" element={<Orderdone />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<Signup />} />
+            <Route path="/mypage" element={<Mypage />} />
+            <Route path="/admin" element={<Admin />} />
+            {/* 위에 없는 주소 */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </CartProvider>
       </WishProvider>
       {/* 모든 화면 맨 아래에 나오도록 Routes 바깥에 둔다. */}
       <Footer />

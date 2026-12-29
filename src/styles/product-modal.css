@@ -86,7 +86,7 @@ body.modal-open {
   color: var(--color-text-muted);
 }
 
-/* 가격: 할인가가 있으면 정가는 작게 취소선, 할인가를 크게 */
+/* 가격: 할인가가 있으면 정가는 작게 취소선, 할인가를 크게, 그 옆에 할인율 */
 .product-modal-price {
   display: flex;
   flex-wrap: wrap;
@@ -104,6 +104,11 @@ body.modal-open {
   font-size: var(--font-size-section);
   font-weight: var(--font-weight-heavy);
   color: var(--color-accent);
+}
+
+.product-modal-price-rate {
+  font-size: var(--font-size-item);
+  font-weight: var(--font-weight-bold);
 }
 
 .product-modal-desc {
@@ -126,6 +131,64 @@ body.modal-open {
 .product-modal-stock.is-sold-out {
   background: var(--color-text);
   color: var(--color-on-primary);
+}
+
+/* 재고와 수량: PC 는 위아래, 휴대폰은 한 줄 */
+.product-modal-options {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-m);
+}
+
+/* 수량 고르기 */
+.product-modal-quantity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  font-size: var(--font-size-desc);
+  font-weight: var(--font-weight-medium);
+}
+
+/* 장바구니 담기 버튼 */
+.product-modal-add {
+  min-width: 220px;
+  height: 48px;
+  margin-top: var(--space-m);
+  padding: 0 var(--space-xl);
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font: inherit;
+  font-size: var(--font-size-item);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+.product-modal-add:hover {
+  background: var(--color-primary-dark);
+}
+
+.product-modal-add:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* 품절 */
+.product-modal-add:disabled {
+  background: var(--color-secondary);
+  color: var(--color-text-sub);
+  cursor: not-allowed;
+}
+
+/* 담은 뒤 잠깐 나오는 안내 문구 */
+.product-modal-message {
+  min-height: 1.5em;
+  margin: var(--space-xs) 0 0;
+  font-size: var(--font-size-desc);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
 }
 
 /* X 버튼 */
@@ -184,8 +247,20 @@ body.modal-open {
     grid-template-columns: 1fr;
   }
 
+  /* '장바구니 담기'까지 스크롤 없이 보이게, 글과 버튼 자리(약 450px)를 뺀 만큼만 사진을 보여 준다 */
   .product-modal-image {
-    height: auto;
+    height: clamp(150px, calc(100dvh - 450px), calc(100vw - var(--space-m) * 2)); /* 가장 커도 정사각형까지 */
+    aspect-ratio: auto;
+    object-fit: contain; /* 낮아져도 상품이 잘리지 않게 */
+    background: var(--color-secondary-light);
+  }
+
+  .product-modal-options {
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+    align-self: stretch;
+    gap: var(--space-xs);
   }
 
   .product-modal-info {
@@ -195,5 +270,10 @@ body.modal-open {
   .product-modal-name,
   .product-modal-price-main {
     font-size: var(--font-size-section-small);
+  }
+
+  /* 누르기 쉽게 가로로 꽉 채운다 */
+  .product-modal-add {
+    width: 100%;
   }
 }

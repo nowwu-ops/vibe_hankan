@@ -126,6 +126,31 @@
   color: var(--color-accent);
 }
 
+/* 장바구니에 담으면 숫자가 한 번 커졌다 돌아온다 */
+.header-count.is-bumped {
+  display: inline-block; /* 글자 크기만 커지고 옆 아이콘은 밀리지 않게 */
+  animation: header-count-bump 0.4s ease;
+}
+
+@keyframes header-count-bump {
+  50% {
+    transform: scale(1.8);
+  }
+}
+
+/* 휴대폰에서는 상세 창이 숫자를 가리므로, 멈춰 두었다가 창을 닫으면 움직인다 */
+@media (max-width: 767px) {
+  body.modal-open .header-count.is-bumped {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-count.is-bumped {
+    animation: none;
+  }
+}
+
 /* 햄버거 버튼과 오른쪽 메뉴(drawer)는 휴대폰에서만 쓴다 */
 .header .header-icons .header-menu-button {
   display: none;

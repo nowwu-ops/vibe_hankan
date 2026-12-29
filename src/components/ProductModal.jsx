@@ -1,5 +1,9 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import QuantityPicker from './QuantityPicker.jsx'
+import { useCart } from './useCart.js'
 import '../styles/product-modal.css'
+
+const MESSAGE_MS = 2000 // 담은 뒤 안내 문구가 보이는 시간
 
 // 원 단위 가격 글자 (예: 2500 → "2,500원")
 const won = (price) => `${price.toLocaleString('ko-KR')}원`
@@ -10,6 +14,33 @@ const won = (price) => `${price.toLocaleString('ko-KR')}원`
 function ProductModal({ product, onClose }) {
   const dialogRef = useRef(null)
   const closeButtonRef = useRef(null)
+
+  const { addToCart } = useCart()
+  // 담은 뒤의 안내 문구. null 이면 보이지 않는다.
+  const [message, setMessage] = useState(null)
+
+  // 고른 수량. 창을 새로 열 때마다 1부터 시작하고, 안내 문구도 지운다.
+  const [quantity, setQuantity] = useState(1)
+  const [lastProduct, setLastProduct] = useState(product)
+  if (product !== lastProduct) {
+    setLastProduct(product)
+    setQuantity(1)
+    setMessage(null)
+  }
+
+  // 안내 문구를 잠시 뒤에 지운다. 다시 담으면 시간을 새로 센다.
+  useEffect(() => {
+    if (!message) return
+    const timer = setTimeout(() => setMessage(null), MESSAGE_MS)
+    return () => clearTimeout(timer)
+  }, [message])
+
+  // 고른 수량을 담는다. 이미 담은 것과 합쳐 재고를 넘으면 재고까지만 담긴다.
+  function onAddClick() {
+    const added = addToCart(product.id, quantity)
+    const text = added === quantity ? '담았어요' : `재고 ${product.stock}개까지만 담을 수 있어요`
+    setMessage({ text }) // 같은 문구여도 시간을 새로 세도록 매번 새 객체를 넣는다
+  }
 
   useEffect(() => {
     if (!product) return
@@ -35,6 +66,8 @@ function ProductModal({ product, onClose }) {
   }
 
   const hasSale = product?.salePrice != null && product.salePrice < product.price
+  // 할인율: 상품 card 와 같게 소수점은 반올림한다. (예: 4,000원 → 3,000원이면 25)
+  const saleRate = hasSale ? Math.round(((product.price - product.salePrice) / product.price) * 100) : 0
   const soldOut = product?.stock === 0
 
   return (
@@ -89,6 +122,10 @@ function ProductModal({ product, onClose }) {
                   <span className="sr-only">할인가 </span>
                   {won(product.salePrice)}
                 </strong>
+                <span className="product-modal-price-rate">
+                  <span className="sr-only">할인율 </span>
+                  {saleRate}%
+                </span>
               </p>
             ) : (
               <p className="product-modal-price">
@@ -98,8 +135,22 @@ function ProductModal({ product, onClose }) {
 
             <p className="product-modal-desc">{product.desc}</p>
 
-            <p className={soldOut ? 'product-modal-stock is-sold-out' : 'product-modal-stock'}>
-              {soldOut ? '품절' : `재고 ${product.stock}개`}
+            <div className="product-modal-options">
+              <p className={soldOut ? 'product-modal-stock is-sold-out' : 'product-modal-stock'}>
+                {soldOut ? '품절' : `재고 ${product.stock}개`}
+              </p>
+              <div className="product-modal-quantity">
+                <span aria-hidden="true">수량</span>
+                <QuantityPicker value={quantity} max={product.stock} onChange={setQuantity} />
+              </div>
+            </div>
+
+            <button type="button" className="product-modal-add" disabled={soldOut} onClick={onAddClick}>
+              {soldOut ? '품절' : '장바구니 담기'}
+            </button>
+            {/* 문구가 없을 때도 자리를 남겨 둬서 창 크기가 바뀌지 않게 한다. */}
+            <p className="product-modal-message" role="status">
+              {message?.text}
             </p>
           </div>
         </div>

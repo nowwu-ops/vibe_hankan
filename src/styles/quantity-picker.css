@@ -1,0 +1,55 @@
+/* 수량 -/+ 버튼 */
+.quantity-picker {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.quantity-picker button {
+  display: grid;
+  place-items: center;
+  width: 44px; /* 손가락으로 누르기 쉬운 크기 */
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.quantity-picker button:hover {
+  background: var(--color-secondary);
+}
+
+/* 1이나 재고에 닿았을 때, 품절일 때 */
+.quantity-picker button[aria-disabled='true'] {
+  background: none;
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.quantity-picker button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+.quantity-picker svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.quantity-picker-value {
+  min-width: 32px;
+  font-size: var(--font-size-item);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums; /* 숫자가 바뀌어도 폭이 흔들리지 않게 */
+  text-align: center;
+}

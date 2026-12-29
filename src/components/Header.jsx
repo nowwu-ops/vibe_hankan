@@ -4,10 +4,11 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import { utilMenu, categoryMenu } from '../data/menu.js'
 import { ALL_TAB, productsPath, readTab, thousandCornerPath } from '../data/productTabs.js'
 import { useWish } from './useWish.js'
+import { useCart } from './useCart.js'
 import '../styles/header.css'
 
 // count 가 있는 아이콘(찜, 장바구니)은 옆에 작은 숫자를 보여 준다.
-// 찜 숫자는 Header 안에서 실제 찜한 개수로 바꾼다.
+// 두 숫자는 Header 안에서 실제 찜한 개수와 장바구니에 담은 개수로 바꾼다.
 // to 는 누르면 이동하는 화면의 주소. 검색은 상품 목록의 검색창으로 간다.
 const icons = [
   {
@@ -45,6 +46,16 @@ const icons = [
 function Header() {
   const navigate = useNavigate()
   const { wishIds } = useWish()
+  const { cartItems } = useCart()
+  // 장바구니 숫자: 담은 상품의 수량을 모두 더한다. (머그컵 2개 + 수건 1개 = 3)
+  const cartCount = cartItems.reduce((sum, { quantity }) => sum + quantity, 0)
+  // 담아서 숫자가 늘어난 횟수. 바뀔 때마다 숫자가 잠깐 커졌다 작아진다. (화면을 처음 열 때는 움직이지 않는다)
+  const [bumpCount, setBumpCount] = useState(0)
+  const [lastCartCount, setLastCartCount] = useState(cartCount)
+  if (cartCount !== lastCartCount) {
+    setLastCartCount(cartCount)
+    if (cartCount > lastCartCount) setBumpCount(bumpCount + 1)
+  }
   const { pathname } = useLocation()
   const [searchParams] = useSearchParams()
   // 상품 목록 화면에서 고른 tab. 다른 화면이면 null
@@ -138,7 +149,10 @@ function Header() {
 
           <ul className="header-icons">
             {icons.map(({ label, to, count: baseCount, shape }) => {
-              const count = label === '찜' ? wishIds.length : baseCount
+              const isCart = label === '장바구니'
+              let count = baseCount
+              if (label === '찜') count = wishIds.length
+              if (isCart) count = cartCount
               return (
               <li key={label}>
                 <button
@@ -150,7 +164,15 @@ function Header() {
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     {shape}
                   </svg>
-                  {count !== undefined && <span className="header-count">{count}</span>}
+                  {count !== undefined && (
+                    // key: 담을 때마다 숫자를 새로 그려서 움직임을 처음부터 다시 보여 준다.
+                    <span
+                      key={isCart ? bumpCount : label}
+                      className={isCart && bumpCount > 0 ? 'header-count is-bumped' : 'header-count'}
+                    >
+                      {count}
+                    </span>
+                  )}
                 </button>
               </li>
               )
