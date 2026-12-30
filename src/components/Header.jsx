@@ -141,7 +141,7 @@ function Header() {
             <ul>
               {categoryMenu.map((name) => (
                 <li key={name}>
-                  <button type="button" aria-current={currentMark(name === currentTab)} onClick={() => onCategoryClick(name)}>{name}</button>
+                  <button type="button" className={name === '1,000원 코너' ? 'menu-thousand' : undefined} aria-current={currentMark(name === currentTab)} onClick={() => onCategoryClick(name)}>{name}</button>
                 </li>
               ))}
             </ul>
@@ -217,7 +217,7 @@ function Header() {
           <ul className="drawer-category">
             {categoryMenu.map((name) => (
               <li key={name}>
-                <button type="button" aria-current={currentMark(name === currentTab)} onClick={() => onCategoryClick(name)}>{name}</button>
+                <button type="button" className={name === '1,000원 코너' ? 'menu-thousand' : undefined} aria-current={currentMark(name === currentTab)} onClick={() => onCategoryClick(name)}>{name}</button>
               </li>
             ))}
           </ul>

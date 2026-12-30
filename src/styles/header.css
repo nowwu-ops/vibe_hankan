@@ -61,6 +61,14 @@
   text-underline-offset: 6px;
 }
 
+/* '1,000원 코너' 메뉴 글자는 마우스를 올려도 강조 색으로 (PC 메뉴와 휴대폰 메뉴 모두) */
+.header .menu-thousand,
+.header .menu-thousand:hover,
+.drawer .menu-thousand,
+.drawer .menu-thousand:hover {
+  color: var(--color-accent);
+}
+
 /* 메인 줄: 로고 / 카테고리(가운데) / 아이콘 */
 .header-main {
   display: grid;
