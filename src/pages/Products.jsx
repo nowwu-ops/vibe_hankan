@@ -84,9 +84,9 @@ function Products() {
 
   // 상품이 없을 때의 문구. 가격대를 골랐으면 '조건 지우기' 버튼도 보여 준다.
   const hasPrice = price !== ALL_PRICE
-  let emptyMessage = '준비 중인 상품입니다'
-  if (query) emptyMessage = '검색 결과가 없습니다.'
-  if (hasPrice) emptyMessage = '조건에 맞는 상품이 없습니다'
+  let emptyMessage = '준비 중인 상품이에요'
+  if (query) emptyMessage = '검색 결과가 없어요'
+  if (hasPrice) emptyMessage = '조건에 맞는 상품이 없어요'
 
   return (
     <>
