@@ -3,7 +3,7 @@
   display: inline-flex;
   align-items: center;
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--color-surface);
   color: var(--color-text);
 }
@@ -49,6 +49,7 @@
 .quantity-picker-value {
   min-width: 32px;
   font-size: var(--font-size-item);
+  line-height: var(--line-body);
   font-weight: var(--font-weight-bold);
   font-variant-numeric: tabular-nums; /* 숫자가 바뀌어도 폭이 흔들리지 않게 */
   text-align: center;

@@ -10,21 +10,21 @@ const base = import.meta.env.BASE_URL
 // to 는 버튼을 누르면 이동하는 상품 목록 화면의 주소다.
 const slides = [
   {
-    image: 'hero-1.png',
+    image: 'hero-1.webp',
     title: ['천 원부터', '채우는 내 방'],
     desc: '1,000~5,000원 생활잡화를 휴대폰으로 빠르게 골라 담아요.',
     button: '상품 보러가기',
     to: productsPath(ALL_TAB),
   },
   {
-    image: 'hero-2.png',
+    image: 'hero-2.webp',
     title: ['이번 주 신상', '왔어요'],
     desc: '퇴근길에 슬쩍 구경하고, 마음에 들면 가볍게 담아 가요.',
     button: '신상 구경하기',
     to: productsPath('신상품'),
   },
   {
-    image: 'hero-3.png',
+    image: 'hero-3.webp',
     title: ['천 원이면', '충분해요'],
     desc: '떨어진 생활용품, 천 원짜리로 알뜰하게 채워요.',
     button: '1,000원 코너 가기',

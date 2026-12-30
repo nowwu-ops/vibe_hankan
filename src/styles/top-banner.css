@@ -12,7 +12,7 @@
   overflow: hidden;
   font-size: var(--font-size-desc);
   font-weight: var(--font-weight-medium);
-  line-height: 40px;
+  line-height: 44px;
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;

@@ -7,7 +7,7 @@
 .product-search-icon {
   position: absolute;
   top: 50%;
-  left: var(--space-14);
+  left: var(--space-s);
   width: 20px;
   height: 20px;
   fill: none;
@@ -24,7 +24,7 @@
   height: 44px;
   padding: 0 44px 0 var(--space-xxl); /* 오른쪽은 X 버튼 자리 */
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--color-surface);
   color: var(--color-text);
   font-family: var(--font-body);

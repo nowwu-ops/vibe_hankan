@@ -11,24 +11,26 @@
   margin: 0 0 var(--section-title-space);
   font-family: var(--font-title);
   font-size: var(--font-size-section-title);
+  line-height: var(--line-title);
 }
 
 .coming-soon-text {
   margin: 0;
   color: var(--color-text-sub);
   font-size: var(--font-size-item);
+  line-height: var(--line-body);
 }
 
 /* 없는 주소 화면의 '메인으로 가기' 버튼 */
 .coming-soon-button {
   display: inline-block;
-  padding: 0 var(--space-xl);
-  border-radius: 999px;
+  padding: 0 var(--space-l);
+  border-radius: var(--radius-pill);
   background: var(--color-primary);
   color: var(--color-on-primary);
-  font-size: var(--font-size-menu);
-  font-weight: var(--font-weight-medium);
-  line-height: 44px;
+  font-size: var(--font-size-item);
+  font-weight: var(--font-weight-bold);
+  line-height: 48px;
   text-decoration: none;
 }
 
@@ -48,5 +50,13 @@
 
   .coming-soon-title {
     font-size: var(--font-size-section-title-small);
+    line-height: var(--line-title);
+  }
+}
+
+/* 휴대폰: 누르기 쉽게 가로로 꽉 채운다 */
+@media (max-width: 767px) {
+  .coming-soon-button {
+    display: block;
   }
 }

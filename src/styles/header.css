@@ -40,16 +40,24 @@
 .header-inner {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: 0 var(--space-l);
+  padding: 0 var(--page-side);
 }
 
 /* 위 작은 줄: 유틸 메뉴 */
 .header-util ul {
   justify-content: flex-end;
-  gap: var(--space-m);
-  padding-top: var(--space-xs);
+  gap: 0; /* 글자 사이는 버튼 안쪽 여백으로 띄운다 */
+  margin-right: calc(var(--space-xs) * -1); /* 마지막 글자를 화면 오른쪽 끝에 맞춘다 */
   font-size: var(--font-size-small);
+  line-height: var(--line-title);
   color: var(--color-text-muted);
+}
+
+/* 누르는 영역은 44px */
+.header .header-util button {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 var(--space-xs);
 }
 
 /* 지금 보고 있는 화면의 메뉴 (주 색이 글자 색과 비슷해서 밑줄도 긋는다) */
@@ -85,7 +93,8 @@
   justify-self: start; /* 글자 부분만 눌리게 */
   text-decoration: none;
   font-size: var(--font-size-section);
-  font-weight: var(--font-weight-heavy);
+  line-height: 44px; /* 손가락으로 누르기 쉬운 높이 */
+  font-weight: var(--font-weight-bold);
   color: var(--color-primary);
   white-space: nowrap;
 }
@@ -96,8 +105,9 @@
 }
 
 .header-category ul {
-  gap: var(--space-32);
-  font-size: var(--font-size-menu);
+  gap: var(--space-l);
+  font-size: var(--font-size-item);
+  line-height: var(--line-body);
   font-weight: var(--font-weight-medium);
 }
 
@@ -114,8 +124,9 @@
 .header .header-icons button {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-6) var(--space-2);
+  gap: var(--space-xxs);
+  min-height: 44px; /* 손가락으로 누르기 쉬운 높이 */
+  padding: 0 var(--space-xxs);
 }
 
 .header-icons svg {
@@ -129,7 +140,8 @@
 }
 
 .header-count {
-  font-size: var(--font-size-tiny);
+  font-size: var(--font-size-small);
+  line-height: var(--line-title);
   font-weight: var(--font-weight-bold);
   color: var(--color-accent);
 }
@@ -175,29 +187,25 @@ html {
 
 /* 좁은 화면: 카테고리를 아랫줄로 내리고, 넘치면 줄을 바꾼다 */
 @media (max-width: 900px) {
-  .header-util ul {
-    gap: var(--space-10);
-    font-size: var(--font-size-tiny);
-  }
-
   .header-main {
     grid-template-columns: auto 1fr;
     grid-template-areas:
       'logo icons'
       'category category';
     min-height: 0;
-    padding-top: var(--space-6);
+    padding-top: var(--space-xxs);
   }
 
   .header-logo {
-    font-size: var(--font-size-logo-small);
+    font-size: var(--font-size-section-small);
   }
 
   .header-category ul {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0 var(--space-32);
+    gap: 0 var(--space-l);
     font-size: var(--font-size-desc);
+    line-height: var(--line-small);
   }
 }
 
@@ -258,7 +266,7 @@ html {
     width: min(280px, 80%);
     overflow-y: auto;
     box-sizing: border-box;
-    padding: var(--space-s) var(--space-l) var(--space-xl);
+    padding: var(--space-s) var(--page-side) var(--space-l);
     background: var(--color-surface);
     color: var(--color-text);
     transform: translateX(100%);
@@ -321,6 +329,7 @@ html {
 
   .drawer-category {
     font-size: var(--font-size-item);
+    line-height: var(--line-body);
     font-weight: var(--font-weight-medium);
   }
 
@@ -330,6 +339,7 @@ html {
     border-top: 1px solid var(--color-border);
     color: var(--color-text-muted);
     font-size: var(--font-size-desc);
+    line-height: var(--line-small);
   }
 }
 

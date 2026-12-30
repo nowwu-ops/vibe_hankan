@@ -2,7 +2,7 @@
 .price-filter {
   position: relative; /* 고른 버튼 위치를 재는 기준 */
   display: flex;
-  gap: var(--space-6);
+  gap: var(--space-xs);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -13,10 +13,10 @@
 
 .price-filter-button {
   flex-shrink: 0;
-  height: 40px;
+  height: 44px;
   padding: 0 var(--space-s);
   border: 1px solid var(--color-border);
-  border-radius: var(--space-xs);
+  border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-text);
   font-family: var(--font-body);

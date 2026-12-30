@@ -2,7 +2,7 @@
 .products-page {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: var(--space-xxl) var(--space-l);
+  padding: var(--space-xxl) var(--page-side);
   color: var(--color-text);
   font-family: var(--font-body);
 }
@@ -11,6 +11,7 @@
   margin: 0 0 var(--space-l);
   font-family: var(--font-title);
   font-size: var(--font-size-section);
+  line-height: var(--line-title);
   text-align: center;
 }
 
@@ -29,7 +30,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-s);
-  min-height: 40px; /* 정렬이 숨어도 줄 높이가 그대로이게 */
+  min-height: 44px; /* 정렬이 숨어도 줄 높이가 그대로이게 */
   margin: var(--space-l) 0 var(--space-s);
 }
 
@@ -39,6 +40,7 @@
   overflow-wrap: anywhere; /* 긴 검색어도 화면 밖으로 넘치지 않게 */
   color: var(--color-text-sub);
   font-size: var(--font-size-desc);
+  line-height: var(--line-small);
 }
 
 .products-page-empty {
@@ -46,6 +48,7 @@
   padding: var(--space-xxl) 0;
   color: var(--color-text-muted);
   font-size: var(--font-size-item);
+  line-height: var(--line-body);
   text-align: center;
 }
 
@@ -57,7 +60,7 @@
 .products-page-more {
   display: block;
   min-width: 200px;
-  margin: var(--space-xl) auto 0;
+  margin: var(--space-l) auto 0;
 }
 
 .products-page-reset {
@@ -70,11 +73,11 @@
   height: 44px;
   padding: 0 var(--space-l);
   border: 1px solid var(--color-primary);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--color-surface);
   color: var(--color-primary);
   font: inherit;
-  font-size: var(--font-size-menu);
+  font-size: var(--font-size-item);
   font-weight: var(--font-weight-medium);
   cursor: pointer;
 }
@@ -93,11 +96,12 @@
 
 @media (max-width: 900px) {
   .products-page {
-    padding: var(--space-xl) var(--space-l);
+    padding: var(--space-l) var(--page-side);
   }
 
   .products-page-title {
     font-size: var(--font-size-section-small);
+    line-height: var(--line-title);
   }
 }
 

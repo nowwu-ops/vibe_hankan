@@ -22,10 +22,10 @@
   display: block;
   padding: 0 var(--space-m);
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--color-surface);
   color: var(--color-text);
-  font-size: var(--font-size-menu);
+  font-size: var(--font-size-item);
   font-weight: var(--font-weight-medium);
   line-height: 42px;
   text-decoration: none;

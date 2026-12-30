@@ -3,12 +3,13 @@
   color: var(--color-secondary);
   font-family: var(--font-body);
   font-size: var(--font-size-desc);
+  line-height: var(--line-small);
 }
 
 .footer-inner {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: var(--space-xxl) var(--space-l);
+  padding: var(--space-xxl) var(--page-side);
   word-break: keep-all;
 }
 
@@ -26,6 +27,7 @@
   color: var(--color-on-primary);
   font-family: var(--font-title);
   font-size: var(--font-size-section-small);
+  line-height: var(--line-title);
 }
 
 .footer-title {
@@ -33,6 +35,7 @@
   color: var(--color-on-primary);
   font-family: var(--font-title);
   font-size: var(--font-size-item);
+  line-height: var(--line-body);
 }
 
 /* 맨 아래 줄: 오른쪽 끝의 작은 관리자 링크 */
@@ -43,12 +46,18 @@
 }
 
 .footer-admin {
-  padding: var(--space-xs) 0;
+  display: flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px; /* 손가락으로 누르기 쉬운 크기 */
+  justify-content: flex-end;
+  padding: 0;
   border: 0;
   background: none;
   color: var(--color-secondary);
   font: inherit;
   font-size: var(--font-size-small);
+  line-height: var(--line-title);
   text-decoration: underline;
   cursor: pointer;
 }
@@ -56,7 +65,7 @@
 /* 좁은 화면: 세로로 */
 @media (max-width: 900px) {
   .footer-inner {
-    padding: var(--space-xl) var(--space-l);
+    padding: var(--space-l) var(--page-side);
   }
 
   .footer-columns {

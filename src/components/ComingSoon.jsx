@@ -8,7 +8,7 @@ function ComingSoon({ title }) {
       <Header />
       <main className="coming-soon">
         <h1 className="coming-soon-title">{title}</h1>
-        <p className="coming-soon-text">준비 중 입니다</p>
+        <p className="coming-soon-text">준비 중이에요</p>
       </main>
     </>
   )

@@ -1,19 +1,19 @@
-/* 사이트 전체에서 쓰는 색과 글꼴. 값은 여기에서만 바꾼다. (시안: 한 칸 잡화점, docs/brief.md) */
+/* 사이트 전체에서 쓰는 색과 글꼴. 값은 여기에서만 바꾼다. (시안: 한 칸 잡화점, docs/brief.md, 규칙: DESIGN.md) */
 :root {
   /* 시안 색 */
   --color-primary: #343434; /* 주 색 */
   --color-secondary: #e8e5de; /* 보조 색 */
-  --color-background: #fafaf8; /* 배경 */
+  --color-background: #faf8f4; /* 배경 */
   --color-text: #242424; /* 글자 */
   --color-accent: #b82b64; /* 강조 */
 
   /* 시안에 없어 따로 둔 색 */
-  --color-primary-dark: var(--color-accent); /* 버튼에 마우스를 올렸을 때 (어두운 버튼이라 강조 색으로 바꾼다) */
+  --color-primary-dark: var(--color-text); /* 주 버튼에 마우스를 올렸을 때 */
   --color-secondary-dark: #d9d4c9; /* 카테고리 원에 마우스를 올렸을 때 */
   --color-secondary-light: #f4f2ef; /* 카테고리 바로가기, 신상품 배경 (보조 색을 흰색과 반씩 섞은 연한 색) */
   --color-surface: #fff; /* header, 상품 카드 바탕 */
   --color-text-sub: #555;
-  --color-text-muted: #777;
+  --color-text-muted: #666;
   --color-border: #e8e8e8;
   --color-on-primary: #fff; /* 주 색 위의 글자 */
 
@@ -35,41 +35,43 @@
   --font-size-item: 16px;
   --font-size-desc: 14px;
   --font-size-small: 12px;
-  --font-size-tiny: 11px;
-  --font-size-menu: 15px;
-  --font-size-lead: 17px;
-  --font-size-logo-small: 19px;
   --font-size-hero: 44px;
   --font-size-hero-small: 32px;
+
+  /* 줄 간격 */
+  --line-title: 1.3; /* 제목, 가격, 12px 글자 */
+  --line-body: 1.6; /* 본문 16px */
+  --line-small: 1.5; /* 작은 글자 14px */
 
   /* 글자 굵기 */
   --font-weight-medium: 600;
   --font-weight-bold: 700;
-  --font-weight-heavy: 800;
 
-  /* 간격과 크기 */
+  /* 간격과 크기. 간격은 4 / 8 / 12 / 16 / 24 / 40 / 80px 만 쓴다 (DESIGN.md) */
+  --space-xxs: 4px;
   --space-xs: 8px;
   --space-s: 12px;
   --space-m: 16px;
-  --space-l: 20px;
-  --space-xl: 28px;
+  --space-l: 24px;
   --space-xxl: 40px;
-  --space-2: 2px;
-  --space-6: 6px;
-  --space-10: 10px;
-  --space-14: 14px;
-  --space-18: 18px;
-  --space-24: 24px;
-  --space-26: 26px;
-  --space-32: 32px;
   /* 메인 섹션 여백. 배경은 화면 끝까지 채우고 내용은 --content-width 안에 둔다 */
   --section-space: 80px; /* 섹션 위아래 */
   --section-space-small: 40px; /* 섹션 위아래 (좁은 화면) */
   --section-title-space: 24px; /* 섹션 제목과 내용 사이 */
-  --section-side: max(var(--space-l), calc((100% - var(--content-width)) / 2)); /* 섹션 좌우 */
-  --shortcuts-gap: 100px; /* 카테고리 아이콘 원 사이 (넓은 화면) */
-  --hero-art-space: 170px; /* 좁은 화면에서 hero 그림이 보일 자리 */
-  --radius-card: 12px;
+  --page-side: var(--space-l); /* 화면 좌우. 휴대폰에서는 아래에서 16px 로 바꾼다 */
+  --section-side: max(var(--page-side), calc((100% - var(--content-width)) / 2)); /* 섹션 좌우 */
+  --shortcuts-gap: 80px; /* 카테고리 아이콘 원 사이 (넓은 화면) */
+  --radius-badge: 4px; /* BEST, NEW */
+  --radius-control: 8px; /* 가격대 버튼, 정렬 */
+  --radius-card: 12px; /* card, 상세 창 */
+  --radius-pill: 999px; /* 버튼, tab, 검색창 */
   --content-width: 1200px;
-  --header-util-height: 28px;
+  --header-util-height: 44px;
+}
+
+/* 휴대폰: 화면 좌우를 좁힌다 */
+@media (max-width: 767px) {
+  :root {
+    --page-side: var(--space-m);
+  }
 }

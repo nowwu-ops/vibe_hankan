@@ -1,5 +1,5 @@
 // 가상 상품 데이터 (카테고리마다 6개씩, 모두 24개).
-// id 는 public/images/products 안의 그림 파일 이름과 같다. (예: id 'mug' → products/mug.png)
+// id 는 public/images/products 안의 그림 파일 이름과 같다. (예: id 'mug' → products/mug.webp)
 // price: 정가 / salePrice: 할인가(있는 상품만) / stock: 재고 수량(0 이면 품절)
 // desc: 한 줄 설명 / isNew: 신상품 여부 / isBest: 베스트 여부 (true 예, false 아니오)
 const items = [
@@ -39,7 +39,7 @@ const items = [
 // 그림 경로는 id 로 만든다. (BASE_URL 은 ProductCard 에서 붙인다)
 export const allProducts = items.map((item) => ({
   ...item,
-  image: `products/${item.id}.png`,
+  image: `products/${item.id}.webp`,
 }))
 
 // 메인의 베스트: isBest 가 true 인 상품

@@ -8,7 +8,7 @@ function NotFound() {
     <>
       <Header />
       <main className="coming-soon">
-        <h1 className="coming-soon-title">페이지를 찾을 수 없습니다</h1>
+        <h1 className="coming-soon-title">페이지를 찾을 수 없어요</h1>
         <Link to="/" className="coming-soon-button">
           메인으로 가기
         </Link>

@@ -13,6 +13,7 @@
   font-family: var(--font-title);
   margin: 0 0 var(--section-title-space);
   font-size: var(--font-size-section-title);
+  line-height: var(--line-title);
   text-align: center;
 }
 
@@ -29,7 +30,7 @@
   position: relative; /* 찜 버튼 자리의 기준 */
   overflow: hidden;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--color-surface);
 }
 
@@ -77,7 +78,7 @@
 .product-card-button:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: -2px;
-  border-radius: 12px;
+  border-radius: var(--radius-card);
 }
 
 .product-image {
@@ -113,16 +114,17 @@
   top: var(--space-s);
   left: var(--space-s);
   display: flex;
-  gap: var(--space-6);
+  gap: var(--space-xxs);
 }
 
 .product-badge {
-  padding: var(--space-2) var(--space-xs);
-  border-radius: 4px;
+  padding: var(--space-xxs) var(--space-xs);
+  border-radius: var(--radius-badge);
   color: var(--color-on-primary);
   font-family: var(--font-title);
-  font-size: var(--font-size-tiny);
-  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-small);
+  line-height: var(--line-title);
+  font-weight: var(--font-weight-medium);
   letter-spacing: 0.5px;
 }
 
@@ -141,12 +143,13 @@
 }
 
 .product-info {
-  padding: var(--space-14) var(--space-m);
+  padding: var(--space-m);
 }
 
 .product-name {
-  margin: 0 0 var(--space-6);
+  margin: 0 0 var(--space-xxs);
   font-size: var(--font-size-item);
+  line-height: var(--line-body);
   font-weight: var(--font-weight-medium);
   word-break: keep-all;
 }
@@ -154,7 +157,8 @@
 .product-price {
   margin: 0;
   font-size: var(--font-size-section-small);
-  font-weight: var(--font-weight-heavy);
+  line-height: var(--line-title);
+  font-weight: var(--font-weight-bold);
   color: var(--color-accent);
 }
 
@@ -163,16 +167,19 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  column-gap: var(--space-6);
+  column-gap: var(--space-xs);
 }
 
 .product-price-regular {
   font-size: var(--font-size-small);
+  line-height: var(--line-title);
+  font-weight: var(--font-weight-medium);
   color: var(--color-text-muted);
 }
 
 .product-price-rate {
   font-size: var(--font-size-desc);
+  line-height: var(--line-small);
   font-weight: var(--font-weight-bold);
   color: var(--color-text);
 }
@@ -210,23 +217,40 @@
 
   .products-title {
     font-size: var(--font-size-section-title-small);
+    line-height: var(--line-title);
   }
 
   .products-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-10);
+    gap: var(--space-s);
   }
 
   .product-info {
-    padding: var(--space-10) var(--space-s);
+    padding: var(--space-s);
   }
 
   .product-name {
     font-size: var(--font-size-desc);
+    line-height: var(--line-small);
+  }
+
+  .product-price-line {
+    column-gap: var(--space-xxs);
   }
 
   .product-price {
     font-size: var(--font-size-item);
+  }
+}
+
+/* 태블릿: 한 줄에 3개. 메인의 베스트·신상품은 4번째가 아랫줄에 혼자 남지 않게 3개만 보여 준다. (나머지는 '더 보기'에서) */
+@media (min-width: 768px) and (max-width: 900px) {
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .products .product-card:nth-child(n + 4) {
+    display: none;
   }
 }
 
@@ -237,10 +261,10 @@
     grid-auto-flow: column;
     grid-auto-columns: 45%; /* 2개가 보이고 다음 card 가 살짝 보이는 폭 */
     /* 화면 양 끝까지 밀리게 넓히고, 그만큼 안쪽을 비워 첫 card 를 제자리에 둔다. 위아래는 떠오른 card 가 잘리지 않을 자리 */
-    margin: calc(var(--space-xs) * -1) calc(var(--space-l) * -1);
-    padding: var(--space-xs) var(--space-l);
+    margin: calc(var(--space-xs) * -1) calc(var(--page-side) * -1);
+    padding: var(--space-xs) var(--page-side);
     overflow-x: auto;
-    scroll-padding: 0 var(--space-l);
+    scroll-padding: 0 var(--page-side);
     scroll-snap-type: x proximity; /* 손을 떼면 card 시작 위치에 맞춰 멈춘다 */
     scrollbar-width: none;
   }
@@ -254,14 +278,14 @@
   }
 }
 
-/* 아주 좁은 휴대폰: 할인 가격 줄이 두 줄이 되어 card 가 길어지지 않게 글자를 줄인다 */
+/* 아주 좁은 휴대폰: 할인 가격 줄이 두 줄이 되어 card 가 길어지지 않게 글자 사이와 할인율 글자를 줄인다 */
 @media (max-width: 380px) {
   .product-price-line {
-    column-gap: var(--space-2);
+    letter-spacing: -0.5px;
   }
 
-  .product-price-regular,
   .product-price-rate {
-    font-size: var(--font-size-tiny);
+    font-size: var(--font-size-small);
+    line-height: var(--line-title);
   }
 }
