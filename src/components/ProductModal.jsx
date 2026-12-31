@@ -75,7 +75,8 @@ function ProductModal({ product, onClose }) {
       ref={dialogRef}
       className="product-modal"
       aria-labelledby="product-modal-title"
-      onClose={onClose} // ESC 키로 닫혀도 여기로 온다
+      // ESC 키로 닫혀도 여기로 온다. (다른 상품으로 바뀌어 다시 열린 때는 닫지 않는다)
+      onClose={() => !dialogRef.current?.open && onClose()}
       onClick={onBackdropClick}
     >
       {product && (

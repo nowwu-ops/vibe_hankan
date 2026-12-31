@@ -6,7 +6,7 @@ export const sellPrice = ({ price, salePrice }) =>
   salePrice != null && salePrice < price ? salePrice : price
 const saleRate = (product) => (product.price - sellPrice(product)) / product.price
 
-// compare 가 없는 기본순은 products.js 에 적힌 순서 그대로다.
+// compare 가 없는 기본순은 Supabase products 표의 sort_order 순서 그대로다.
 export const productSorts = [
   { id: DEFAULT_SORT, label: '기본순' },
   { id: 'price-asc', label: '낮은 가격순', compare: (a, b) => sellPrice(a) - sellPrice(b) },

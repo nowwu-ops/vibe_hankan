@@ -3,10 +3,13 @@ import { flushSync } from 'react-dom'
 import { useLocation, useNavigate, useNavigationType, useSearchParams } from 'react-router-dom'
 import Header from '../components/Header.jsx'
 import PriceFilter from '../components/PriceFilter.jsx'
+import ProductDetail from '../components/ProductDetail.jsx'
 import ProductGrid from '../components/ProductGrid.jsx'
 import ProductSearch from '../components/ProductSearch.jsx'
 import ProductSort from '../components/ProductSort.jsx'
 import ProductTabs from '../components/ProductTabs.jsx'
+import ProductsStatus from '../components/ProductsStatus.jsx'
+import { useProducts } from '../components/useProducts.js'
 import { ALL_PRICE, filterByPrice, priceRanges } from '../data/priceRanges.js'
 import { DEFAULT_SORT, productSorts, sortProducts } from '../data/productSorts.js'
 import {
@@ -24,6 +27,8 @@ const PAGE_SIZE = 12 // 처음에 보여 주고, '더보기'를 누를 때마다
 // 상품 목록 화면 (주소: #/products, tab 을 고르면 #/products?tab=수납)
 function Products() {
   const navigate = useNavigate()
+  const { products, status } = useProducts()
+  const isReady = status === 'ready'
   // 고른 tab, 정렬, 가격대, 검색어는 주소에서 읽는다. 그래서 새로고침해도 유지된다.
   const [searchParams] = useSearchParams()
   const tab = readTab(searchParams)
@@ -31,6 +36,7 @@ function Products() {
   const sort = productSorts.some(({ id }) => id === sortInUrl) ? sortInUrl : DEFAULT_SORT
   const priceInUrl = searchParams.get('price')
   const price = priceRanges.some(({ id }) => id === priceInUrl) ? priceInUrl : ALL_PRICE
+  const productInUrl = searchParams.get('product') // 열려 있는 상세 창의 상품 id
   const queryInUrl = (searchParams.get('q') ?? '').trim()
 
   // 검색창의 글자. 입력할 때마다 바로 이 글자로 검색한다.
@@ -52,15 +58,15 @@ function Products() {
   useEffect(() => {
     if (query === queryInUrl) return
     const timer = setTimeout(
-      () => navigate(productsPath(tab, { sort, query, price }), { replace: true }),
+      () => navigate(productsPath(tab, { sort, query, price, product: productInUrl }), { replace: true }),
       URL_WAIT_MS,
     )
     return () => clearTimeout(timer)
-  }, [navigate, query, queryInUrl, sort, price, tab])
+  }, [navigate, query, queryInUrl, sort, price, tab, productInUrl])
 
   // 고른 tab 안에서 검색하고 가격대로 거른 뒤 정렬한다.
   const items = sortProducts(
-    filterByPrice(searchProducts(getTabProducts(tab), query), price),
+    filterByPrice(searchProducts(getTabProducts(products, tab), query), price),
     sort,
   )
 
@@ -106,7 +112,7 @@ function Products() {
         <div className="products-page-bar">
           <p className="products-page-count" role="status">
             {/* 예: '주방 6개', 검색 중이면 '주방, 컵 2개' */}
-            {query ? `${tab}, ${query}` : tab} {items.length}개
+            {isReady && `${query ? `${tab}, ${query}` : tab} ${items.length}개`}
           </p>
           {items.length > 0 && (
             <ProductSort
@@ -117,10 +123,10 @@ function Products() {
             />
           )}
         </div>
-        {items.length > 0 ? (
+        {!isReady && <ProductsStatus />}
+        {isReady && (items.length > 0 ? (
           <div ref={listRef}>
-            {/* key: tab 이 바뀌면 열려 있던 상세 modal 을 닫는다. */}
-            <ProductGrid key={tab} items={items.slice(0, visibleCount)} />
+            <ProductGrid items={items.slice(0, visibleCount)} />
             {/* 남은 상품이 있을 때만 나온다. 예: '더보기 (12/24)' */}
             {items.length > visibleCount && (
               <button type="button" className="products-page-more" onClick={onMoreClick}>
@@ -142,7 +148,8 @@ function Products() {
               </button>
             )}
           </div>
-        )}
+        ))}
+        <ProductDetail />
       </main>
     </>
   )

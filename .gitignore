@@ -26,6 +26,7 @@ dist-ssr
 # Secrets & build artifacts
 .env
 .env.*
+!.env.example
 .mcp.json
 *.apk
 *.aab
