@@ -139,12 +139,13 @@ body.modal-open {
   color: var(--color-on-primary);
 }
 
-/* 재고와 수량: PC 는 위아래, 휴대폰은 한 줄 */
-.product-modal-options {
+/* 수량, 합계, 담기 버튼 묶음 */
+.product-modal-buy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-m);
+  margin-top: var(--space-m);
 }
 
 /* 수량 고르기 */
@@ -157,11 +158,24 @@ body.modal-open {
   font-weight: var(--font-weight-medium);
 }
 
+/* 합계: 수량을 바꾸면 같이 바뀐다 */
+.product-modal-total {
+  margin: 0;
+  font-size: var(--font-size-desc);
+  line-height: var(--line-title);
+}
+
+.product-modal-total-price {
+  margin-left: var(--space-xxs);
+  font-size: var(--font-size-section-small);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent);
+}
+
 /* 장바구니 담기 버튼 */
 .product-modal-add {
   min-width: 220px;
   height: 48px;
-  margin-top: var(--space-m);
   padding: 0 var(--space-l);
   border: 0;
   border-radius: var(--radius-pill);
@@ -187,15 +201,6 @@ body.modal-open {
   background: var(--color-secondary);
   color: var(--color-text-sub);
   cursor: not-allowed;
-}
-
-/* 담은 뒤 잠깐 나오는 안내 문구 */
-.product-modal-message {
-  min-height: 1.5em;
-  margin: var(--space-xs) 0 0;
-  font-size: var(--font-size-desc);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--line-small);
 }
 
 /* X 버튼 */
@@ -229,45 +234,58 @@ body.modal-open {
   outline-offset: 2px;
 }
 
-/* 화면에는 안 보이고 화면 읽기 프로그램만 읽는 글자 (정가 / 할인가) */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 /* 휴대폰(767px 이하): 화면 폭에 맞추고, 그림 위 / 글 아래로 */
 @media (max-width: 767px) {
   .product-modal {
+    --buy-height: 156px; /* 아래에 고정된 수량·합계·버튼 묶음의 높이 */
+    bottom: var(--buy-height); /* 창이 묶음에 가려지지 않게 그 위에 놓는다 */
     width: calc(100% - var(--space-m) * 2);
     max-width: none;
-    max-height: calc(100dvh - var(--space-m) * 2);
+    max-height: calc(100dvh - var(--buy-height) - var(--space-m) * 2);
   }
 
   .product-modal-body {
     grid-template-columns: 1fr;
   }
 
-  /* '장바구니 담기'까지 스크롤 없이 보이게, 글과 버튼 자리(약 450px)를 뺀 만큼만 사진을 보여 준다 */
+  /* 재고까지 스크롤 없이 보이게, 글과 아래 묶음 자리(약 480px)를 뺀 만큼만 사진을 보여 준다 */
   .product-modal-image {
-    height: clamp(150px, calc(100dvh - 450px), calc(100vw - var(--space-m) * 2)); /* 가장 커도 정사각형까지 */
+    height: clamp(150px, calc(100dvh - 480px), calc(100vw - var(--space-m) * 2)); /* 가장 커도 정사각형까지 */
     aspect-ratio: auto;
     object-fit: contain; /* 낮아져도 상품이 잘리지 않게 */
     background: var(--color-secondary-light);
   }
 
-  .product-modal-options {
-    flex-flow: row wrap;
+  /* 화면 아래에 고정 */
+  .product-modal-buy {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    align-items: stretch;
+    gap: var(--space-xs);
+    margin: 0;
+    padding: var(--space-s) var(--page-side);
+    border-top: 1px solid var(--color-border);
+    background: var(--color-surface);
+  }
+
+  .product-modal-quantity,
+  .product-modal-total {
+    display: flex;
     align-items: center;
     justify-content: space-between;
-    align-self: stretch;
-    gap: var(--space-xs);
+  }
+
+  .product-modal-total-price {
+    font-size: var(--font-size-item);
+  }
+
+  /* 담은 뒤 안내: 고정된 묶음 바로 위에 잠깐 떠 있다 */
+  .product-modal .product-modal-message {
+    position: absolute;
+    bottom: calc(100% + var(--space-xs));
   }
 
   .product-modal-info {

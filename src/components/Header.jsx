@@ -5,6 +5,7 @@ import { utilMenu, categoryMenu } from '../data/menu.js'
 import { ALL_TAB, productsPath, readTab, thousandCornerPath } from '../data/productTabs.js'
 import { useWish } from './useWish.js'
 import { useCart } from './useCart.js'
+import { useProducts } from './useProducts.js'
 import '../styles/header.css'
 
 // count 가 있는 아이콘(찜, 장바구니)은 옆에 작은 숫자를 보여 준다.
@@ -47,14 +48,16 @@ function Header() {
   const navigate = useNavigate()
   const { wishIds } = useWish()
   const { cartItems } = useCart()
+  const isReady = useProducts().status === 'ready'
   // 장바구니 숫자: 담은 상품의 수량을 모두 더한다. (머그컵 2개 + 수건 1개 = 3)
   const cartCount = cartItems.reduce((sum, { quantity }) => sum + quantity, 0)
-  // 담아서 숫자가 늘어난 횟수. 바뀔 때마다 숫자가 잠깐 커졌다 작아진다. (화면을 처음 열 때는 움직이지 않는다)
+  // 숫자가 바뀐 횟수. 바뀔 때마다 숫자가 잠깐 커졌다 작아진다.
+  // (화면을 처음 열 때와, 상품을 불러와 재고에 맞춰질 때는 움직이지 않는다)
   const [bumpCount, setBumpCount] = useState(0)
-  const [lastCartCount, setLastCartCount] = useState(cartCount)
-  if (cartCount !== lastCartCount) {
-    setLastCartCount(cartCount)
-    if (cartCount > lastCartCount) setBumpCount(bumpCount + 1)
+  const [last, setLast] = useState({ cartCount, isReady })
+  if (cartCount !== last.cartCount || isReady !== last.isReady) {
+    setLast({ cartCount, isReady })
+    if (cartCount !== last.cartCount && last.isReady) setBumpCount(bumpCount + 1)
   }
   const { pathname } = useLocation()
   const [searchParams] = useSearchParams()

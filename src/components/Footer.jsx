@@ -19,7 +19,7 @@ function Footer() {
           </div>
           <div>
             <h2 className="footer-title">이용 안내</h2>
-            <p>배송 안내</p>
+            <p>배송 안내: 첫 주문은 배송비가 무료예요</p>
             <p>교환·환불 안내</p>
           </div>
         </div>

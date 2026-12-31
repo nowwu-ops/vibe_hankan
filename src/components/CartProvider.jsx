@@ -23,7 +23,8 @@ function CartProvider({ children }) {
 
   const stockOf = (id) => products.find((product) => product.id === id)?.stock ?? 0
 
-  // 지금 살 수 있는 상품만 남기고, 수량은 재고를 넘지 않게 한다.
+  // cartItems: 지금 살 수 있는 상품만 남기고, 수량은 재고를 넘지 않게 한다. (GNB 숫자와 합계의 기준)
+  // savedItems: 담아 둔 그대로. 장바구니 화면이 품절되었거나 재고보다 많이 담긴 상품을 알려 줄 때 쓴다.
   // 상품을 아직 불러오지 못했으면 재고를 모르므로, 기억해 둔 그대로 쓴다. (장바구니가 비워지지 않게)
   const cartItems =
     status === 'ready'
@@ -46,15 +47,33 @@ function CartProvider({ children }) {
     const added = Math.min(quantity, stockOf(id) - inCart)
     if (added <= 0) return 0
 
-    setSavedItems(
-      inCart > 0
-        ? cartItems.map((item) => (item.id === id ? { id, quantity: inCart + added } : item))
-        : [...cartItems, { id, quantity: added }],
+    setSavedItems((items) =>
+      items.some((item) => item.id === id)
+        ? items.map((item) => (item.id === id ? { id, quantity: inCart + added } : item))
+        : [...items, { id, quantity: added }],
     )
     return added
   }
 
-  return <CartContext value={{ cartItems, addToCart }}>{children}</CartContext>
+  // 장바구니 화면에서 수량을 바꾼다. 1부터 재고까지만 된다.
+  function changeQuantity(id, quantity) {
+    const next = Math.max(1, Math.min(quantity, stockOf(id)))
+    setSavedItems((items) => items.map((item) => (item.id === id ? { id, quantity: next } : item)))
+  }
+
+  function removeFromCart(id) {
+    setSavedItems((items) => items.filter((item) => item.id !== id))
+  }
+
+  // 삭제한 상품을 원래 자리(index)에 되돌린다.
+  function restoreToCart(item, index) {
+    setSavedItems((items) =>
+      items.some(({ id }) => id === item.id) ? items : items.toSpliced(index, 0, item),
+    )
+  }
+
+  const value = { cartItems, savedItems, addToCart, changeQuantity, removeFromCart, restoreToCart }
+  return <CartContext value={value}>{children}</CartContext>
 }
 
 export default CartProvider

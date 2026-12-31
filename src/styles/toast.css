@@ -1,0 +1,48 @@
+/* 잠깐 나오는 toast: 화면 아래 가운데. 안에 링크나 버튼 하나를 둘 수 있다 */
+.toast {
+  position: fixed;
+  bottom: var(--space-l);
+  left: 50%;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100% - var(--page-side) * 2);
+  margin: 0;
+  padding: 0 var(--space-m);
+  border-radius: var(--radius-card);
+  background: var(--color-text);
+  color: var(--color-on-primary);
+  font-size: var(--font-size-desc);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-small);
+  word-break: keep-all;
+  transform: translateX(-50%);
+}
+
+.toast:empty {
+  display: none;
+}
+
+.toast a,
+.toast button {
+  flex-shrink: 0;
+  min-width: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  line-height: 44px; /* 손가락으로 누르기 쉬운 높이 */
+  text-decoration: underline;
+  cursor: pointer;
+  text-underline-offset: 4px;
+}
+
+/* 어두운 바탕이라 강조 색 대신 글자색으로 */
+.toast a:focus-visible,
+.toast button:focus-visible {
+  outline: 2px solid currentColor;
+}
